@@ -88,6 +88,51 @@ test("contracts include scopes, identity, flags and nested schemas", async () =>
     ),
   );
 });
+test("all mail output references work offline without IDs or mailbox access", async () => {
+  const entries = catalog.commands.filter(c => c.flags["print-output-schema"]);
+  assert.equal(entries.length, 4);
+  for (const { name: command } of entries) {
+    const r = await describe({ command, detail: "output" }, noop);
+    if (command === "mail +watch") {
+      assert(r.data.event && r.data.full && r.data.minimal);
+    } else {
+      assert(r.data.fields.message_id && r.data.fields.subject);
+    }
+    assert(!r.data.identity);
+  }
+  await assert.rejects(describe({ command: "im +chat-list", detail: "output" }, noop));
+});
+test("empty chat and thread pages preserve cursors and explain when to continue", async () => {
+  for (const [command, selector] of [
+    ["im +chat-messages-list", { "chat-id": "oc_sample" }],
+    ["im +threads-messages-list", { thread: "omt_sample" }],
+  ]) {
+    let calls = 0;
+    const args = {
+      command,
+      identity: "user",
+      parameters: { ...selector, "page-token": "first" },
+    };
+    const page = { messages: [], has_more: true, page_token: "second" };
+    const readPage = (data) =>
+      execute(read, args, async () => {
+        calls++;
+        return result({ ok: true, identity: "user", data });
+      });
+    const empty = await readPage(page);
+    assert.equal(calls, 1);
+    assert.deepEqual(empty.result.data, page);
+    assert.match(empty.pagination_hint, /Continue/);
+    for (const page_token of ["", "first", null]) {
+      const stopped = await readPage({ ...page, page_token });
+      assert.match(stopped.pagination_hint, /incomplete/);
+    }
+    const last = await readPage({ messages: [], has_more: false });
+    assert.equal(last.pagination_hint, undefined);
+    const normal = await readPage({ ...page, messages: [{ message_id: "om_sample" }] });
+    assert.equal(normal.pagination_hint, undefined);
+  }
+});
 test("pure preview cannot start processes or submit", async () => {
   const r = await execute(write, { ...chat, dry_run: true }, noop);
   assert.equal(r.submitted, false);

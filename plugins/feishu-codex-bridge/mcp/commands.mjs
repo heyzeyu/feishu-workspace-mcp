@@ -404,6 +404,22 @@ function resultOf(out, stream) {
     });
   return result;
 }
+function messagePageHint(command, page, previousToken) {
+  if (
+    !["im +chat-messages-list", "im +threads-messages-list"].includes(command) ||
+    page?.has_more !== true ||
+    !Array.isArray(page.messages) ||
+    page.messages.length !== 0
+  ) return {};
+  const next = page.page_token;
+  const canContinue =
+    typeof next === "string" && next.length > 0 && next !== previousToken;
+  return {
+    pagination_hint: canContinue
+      ? "Empty page with more history. Continue with result.data.page_token as page-token and keep the same filters. Stop if a cursor repeats."
+      : "History is incomplete. The next cursor is missing or unchanged. Stop paging and report the gap.",
+  };
+}
 export async function execute(tool, a, invoke) {
   const { c, argv, dry, confirm, stream, raw } = compile(tool, a);
   const head = {
@@ -450,6 +466,7 @@ export async function execute(tool, a, invoke) {
         ...(stream
           ? { window_seconds: a.seconds ?? 15, limited: !!out.limited }
           : {}),
+        ...(!dry && messagePageHint(c.name, data?.data, a.parameters?.["page-token"])),
         result: redact(data),
         ...(mutating
           ? {

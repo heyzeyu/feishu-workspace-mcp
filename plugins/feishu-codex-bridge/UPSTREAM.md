@@ -6,6 +6,8 @@ skills/lark-* 来源为上述标签的 skills 目录。为适配 Codex，删除�
 
 将 scripts/export.go 复制到对应标签源代码的临时子目录 exporter/main.go，在上游根目录运行 go run ./exporter，将 stdout 写入 metadata.json。回到本插件目录执行 python3 scripts/build-catalog.py 官方CLI路径 metadata.json路径，再运行 node scripts/verify.mjs --native。生成器交叉核对官方命令树、快捷命令、原生 Schema 和每条公开命令的帮助。中文检索名保存在 scripts/titles.json。
 
+构建脚本还会在隔离配置下运行固定版本 CLI 的 `--print-output-schema`，以占位 ID 导出四个邮件命令的字段说明到 `mcp/mail-output.json`。这些说明来自 CLI 内置的静态定义。生成时会核对命令清单和共享字段的一致性。
+
 ## 飞书图标
 
 assets/feishu.png 取自飞书 macOS 官方客户端应用包 Resources/app.icns 内的 512 × 512 PNG 原始图层（ic09）。SHA-256 为 0be7e382c113701ea14e471e75af495950d3c154af4418afc5d7240824b9453c。图标及商标归原权利人所有，仅用于标识所连接的服务。本插件由第三方维护。

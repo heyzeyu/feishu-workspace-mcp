@@ -24,6 +24,7 @@
     "plugins/feishu-codex-bridge/mcp/connection.mjs",
     "plugins/feishu-codex-bridge/mcp/files.mjs",
     "plugins/feishu-codex-bridge/mcp/local.mjs",
+    "plugins/feishu-codex-bridge/mcp/mail-output.json",
     "plugins/feishu-codex-bridge/mcp/runtime.mjs",
     "plugins/feishu-codex-bridge/mcp/server.mjs",
     "plugins/feishu-codex-bridge/mcp/terminal.mjs",

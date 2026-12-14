@@ -1,4 +1,4 @@
-# 飞书 Workspace MCP 0.2.1
+# 飞书 Workspace MCP 0.2.2
 
 <img src="./assets/feishu.png" width="72" height="72" alt="飞书" />
 
@@ -38,6 +38,12 @@ codex plugin add feishu-codex-bridge@feishu-local
 | 开放平台 | 1 | 仅限官方业务路径的原始 API |
 | 项目和本机管理 | 14 | 云空间同步、妙搭项目、账号和监听进程管理 |
 | 私密终端 | 17 | 密钥、Git 凭据、敏感配置和独立更新等。终端中复核并输入 YES 后才会执行 |
+
+## 聊天和邮件
+
+个人身份查询会话列表时，给 `im +chat-list` 传 `types=["group","p2p"]` 可同时获取群聊和单聊。使用 `im +chat-messages-list` 或 `im +threads-messages-list` 时，如果当前页为空，仍需查看 `has_more`。插件会通过 `pagination_hint` 提示继续或停止。翻页时沿用身份和筛选条件，将 `result.data.page_token` 传给 `parameters["page-token"]`。遇到重复或缺失的游标，停止翻页并说明读取不完整。
+
+使用 `describe_feishu_command` 及 `detail="output"` 可离线查看 `mail +message`、`mail +messages`、`mail +thread` 和 `mail +watch` 的输出字段。实际读取邮件或监听事件仍需相应授权。
 
 ## 例子
 

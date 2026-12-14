@@ -141,9 +141,16 @@ export async function describe(args, invoke) {
       "Use a named chart type",
     );
     argv.push("--print-example=" + args.example);
-  } else if (detail === "output" && c.flags["print-output-schema"])
-    argv.push("--print-output-schema");
-  else check(false, "Unsupported detail for this command");
+  } else if (detail === "output" && c.flags["print-output-schema"]) {
+    // Mail validates live scopes and IDs before printing static field help.
+    // Resolve that help from the matching CLI build without opening a mailbox.
+    const refs = JSON.parse(
+      readFileSync(new URL("./mail-output.json", import.meta.url), "utf8"),
+    );
+    const data = refs.schemas[refs.commands[name]];
+    check(refs.version === VERSION && data, "Regenerate mail field references");
+    return { ...response, detail, data };
+  } else check(false, "Unsupported detail for this command");
   const value = (await invoke(argv)).stdout;
   if (value.length < 100000) return { ...response, detail, data: parse(value) };
   return {

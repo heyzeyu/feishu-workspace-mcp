@@ -1,7 +1,22 @@
 // Isolated, synthetic document and spreadsheet locators only. Never submit requests.
-import { callTool, handleMessage } from "../mcp/server.mjs";
+import { handleMessage } from "../mcp/server.mjs";
 import { VERSION } from "../mcp/runtime.mjs";
 import assert from "node:assert/strict";
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+// Only the standalone test runner uses a synthetic, isolated CLI profile.
+// The bridge keeps normal authorization checks for every user invocation.
+const dir = mkdtempSync(join(tmpdir(), "feishu-smoke-"));
+process.once("exit", () => rmSync(dir, { recursive: true, force: true }));
+for (const k of Object.keys(process.env))
+  if (k.startsWith("LARKSUITE_CLI_")) delete process.env[k];
+Object.assign(process.env, {
+  LARKSUITE_CLI_CONFIG_DIR: dir,
+  LARKSUITE_CLI_APP_ID: "dry-run",
+  LARKSUITE_CLI_APP_SECRET: "dry-run",
+  FEISHU_BRIDGE_FILES_DIR: dir,
+});
 const book = {
     url: "https://example.feishu.cn/sheets/shtExampleOnlyForOfflinePreview",
   },

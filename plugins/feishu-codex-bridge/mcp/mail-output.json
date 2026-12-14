@@ -1,0 +1,156 @@
+{
+  "version": "1.0.101",
+  "commands": {
+    "mail +message": "messages",
+    "mail +messages": "messages",
+    "mail +thread": "messages",
+    "mail +watch": "watch"
+  },
+  "schemas": {
+    "messages": {
+      "_description": "Output field reference for mail +message / +messages / +thread",
+      "fields": {
+        "attachments": "Unified list of regular attachments and inline images",
+        "attachments[].attachment_type": "Attachment type. Values: 1 = normal, 2 = large attachment",
+        "attachments[].cid": "Content-ID for inline images (maps to <img src='cid:...'>)",
+        "attachments[].content_type": "MIME content type of the attachment",
+        "attachments[].filename": "Attachment filename",
+        "attachments[].id": "Attachment ID (use with download_url API)",
+        "attachments[].is_inline": "true = inline image, false = regular attachment",
+        "bcc": "BCC recipients: [{mail_address, name}]",
+        "body_html": "Raw HTML body; omitted when --html=false",
+        "body_plain_text": "Preferred body field for LLM reading; base64url-decoded and ANSI-sanitized",
+        "body_preview": "First 100 characters of plaintext body content, for quick preview of core email content",
+        "calendar_event": "Parsed calendar invitation; present when the email contains a text/calendar part",
+        "calendar_event.attendees": "List of attendee email addresses",
+        "calendar_event.end": "Event end time in RFC 3339 / ISO 8601 format (UTC)",
+        "calendar_event.location": "Event location string; omitted when not set",
+        "calendar_event.method": "iTIP method, e.g. REQUEST, CANCEL, REPLY",
+        "calendar_event.organizer": "Organizer email address",
+        "calendar_event.start": "Event start time in RFC 3339 / ISO 8601 format (UTC)",
+        "calendar_event.summary": "Event title (SUMMARY property)",
+        "calendar_event.uid": "Globally unique event identifier (UID property)",
+        "cc": "CC recipients: [{mail_address, name}]",
+        "date": "Time in EML (milliseconds)",
+        "date_formatted": "Human-readable send time, e.g. '2026-03-19 16:33'",
+        "draft_id": "Draft ID, obtainable via list drafts API",
+        "folder_id": "Folder ID. Values: INBOX, SENT, SPAM, ARCHIVED, STRANGER, or custom folder ID",
+        "head_from": "Sender object: {mail_address, name}",
+        "in_reply_to": "In-Reply-To email header",
+        "internal_date": "Create/receive/send time (milliseconds)",
+        "label_ids": "List of label IDs",
+        "message_id": "Email message ID",
+        "message_state": "Message state: 1 = received, 2 = sent, 3 = draft",
+        "message_state_text": "unknown / received / sent / draft",
+        "priority_type": "Priority value. Values: 0 = no priority, 1 = high, 3 = normal, 5 = low",
+        "priority_type_text": "unknown / high / normal / low",
+        "references": "References email header, list of ancestor SMTP message IDs",
+        "reply_to": "Reply-To email header",
+        "reply_to_smtp_message_id": "Reply-To SMTP Message-ID",
+        "security_level": "Security/risk assessment object; present when the server has risk metadata",
+        "security_level.is_header_from_external": "Boolean. true if the sender is from an external domain",
+        "security_level.is_risk": "Boolean. true if the message is flagged as risky",
+        "security_level.risk_banner_level": "Risk severity. Values: WARNING (warning), DANGER (danger), INFO (informational)",
+        "security_level.risk_banner_reason": "Risk reason. Values: NO_REASON, IMPERSONATE_DOMAIN (similar-domain spoofing), IMPERSONATE_KP_NAME (key-person name spoofing), UNAUTH_EXTERNAL (unauthenticated external domain), MALICIOUS_URL, MALICIOUS_ATTACHMENT, PHISHING, IMPERSONATE_PARTNER (partner spoofing), EXTERNAL_ENCRYPTION_ATTACHMENT (external encrypted attachment)",
+        "security_level.spam_banner_info": "Address or domain that matched the user's blocklist, e.g. 'larksuite.com'",
+        "security_level.spam_banner_type": "Spam reason. Values: USER_REPORT (user reported spam), USER_BLOCK (sender blocked by user), ANTI_SPAM (system classified as spam), USER_RULE (matched inbox rule into spam), BLOCK_DOMIN (domain blocked by user), BLOCK_ADDRESS (address blocked by user)",
+        "security_level.spam_user_rule_id": "ID of the matched inbox rule",
+        "security_level.via_domain": "SPF/DKIM domain shown when the email is sent on behalf of or forged, e.g. 'larksuite.com'",
+        "smtp_message_id": "SMTP Message-ID conforming to RFC 2822",
+        "subject": "Email subject",
+        "thread_id": "Thread ID",
+        "to": "To recipients: [{mail_address, name}]"
+      },
+      "messages_extra_fields": {
+        "total": "Number of successfully returned messages",
+        "unavailable_message_ids": "Requested IDs not returned by the API"
+      },
+      "thread_extra_fields": {
+        "message_count": "Number of messages in thread",
+        "messages": "Message array sorted by internal_date ascending (oldest first)",
+        "thread_id": "Thread ID"
+      }
+    },
+    "watch": {
+      "event": {
+        "event": {
+          "mail_address": "<address>",
+          "mailbox_type": 1,
+          "message_id": "<message_id>"
+        },
+        "header": {
+          "create_time": "1700000000000",
+          "event_id": "<event_id>"
+        }
+      },
+      "full": {
+        "message": {
+          "_note": "all fields from plain_text_full, plus:",
+          "attachments": [
+            {
+              "attachment_type": 1,
+              "cid": "",
+              "content_type": "<mime_type>",
+              "filename": "<filename>",
+              "id": "<attachment_id>",
+              "is_inline": false
+            }
+          ],
+          "body_html": "<html body>"
+        }
+      },
+      "metadata": {
+        "message": {
+          "attachments": [],
+          "body_preview": "<preview>",
+          "folder_id": "INBOX",
+          "head_from": {
+            "mail_address": "<address>",
+            "name": "<name>"
+          },
+          "in_reply_to": "",
+          "internal_date": "1700000000000",
+          "label_ids": [
+            "UNREAD",
+            "IMPORTANT"
+          ],
+          "message_id": "<message_id>",
+          "message_state": 1,
+          "references": "",
+          "reply_to": "",
+          "security_level": {
+            "is_risk": false
+          },
+          "smtp_message_id": "<smtp_message_id>",
+          "subject": "<subject>",
+          "thread_id": "<thread_id>",
+          "to": [
+            {
+              "mail_address": "<address>",
+              "name": "<name>"
+            }
+          ]
+        }
+      },
+      "minimal": {
+        "message": {
+          "folder_id": "INBOX",
+          "internal_date": "1700000000000",
+          "label_ids": [
+            "UNREAD",
+            "IMPORTANT"
+          ],
+          "message_id": "<message_id>",
+          "message_state": 1,
+          "thread_id": "<thread_id>"
+        }
+      },
+      "plain_text_full": {
+        "message": {
+          "_note": "all fields from metadata, plus:",
+          "body_plain_text": "<plain text body>"
+        }
+      }
+    }
+  }
+}

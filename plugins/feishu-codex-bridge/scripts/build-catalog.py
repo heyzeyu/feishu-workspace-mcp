@@ -61,6 +61,33 @@ with concurrent.futures.ThreadPoolExecutor(5) as e:
     commands=list(e.map(inspect,sorted(items)))
 catalog={'version':'1.0.101','domains':domains,'commands':commands,'events':[{k:v for k,v in r.items() if k in ('key','description','auth_types','required_console_events')} for r in events]}
 (here/'mcp/catalog.json').write_text(json.dumps(catalog,ensure_ascii=False,separators=(',',':'))+'\n')
+# Mail checks required IDs and the selected identity before printing field help.
+# Resolve it at build time, with an empty configuration and inert placeholders.
+mail_commands = {
+    'mail +message': 'message-id',
+    'mail +messages': 'message-ids',
+    'mail +thread': 'thread-id',
+    'mail +watch': None,
+}
+assert {c['name'] for c in commands if 'print-output-schema' in c['flags']} == set(mail_commands)
+refs = {'version': catalog['version'], 'commands': {}, 'schemas': {}}
+with tempfile.TemporaryDirectory() as config:
+    env = {k: v for k, v in os.environ.items() if not k.startswith('LARKSUITE_CLI_')}
+    env.update(LARKSUITE_CLI_CONFIG_DIR=config, LARKSUITE_CLI_APP_ID='dry-run',
+               LARKSUITE_CLI_APP_SECRET='dry-run', LARKSUITE_CLI_NO_UPDATE_NOTIFIER='1',
+               LARKSUITE_CLI_NO_SKILLS_NOTIFIER='1')
+    for command, flag in mail_commands.items():
+        args = [cli, *command.split(), '--as=user', '--print-output-schema']
+        if flag:
+            args.append('--' + flag + '=schema-only')
+        raw = json.loads(subprocess.check_output(args, env=env, text=True, timeout=15))
+        key = 'messages' if flag else 'watch'
+        schema = raw['data'] if flag else raw
+        assert ('fields' if flag else 'event') in schema
+        existing = refs['schemas'].setdefault(key, schema)
+        assert existing == schema
+        refs['commands'][command] = key
+(here/'mcp/mail-output.json').write_text(json.dumps(refs, ensure_ascii=False, indent=2)+'\n', encoding='utf8')
 print('All leaf help verified',len(commands),'events',len(events),'domains',len(domains))
 for attr in ('mode','type','risk'):print(attr,collections.Counter(r[attr] for r in commands))
 print('business',sum(r['domain'] in domains for r in commands))

@@ -1,6 +1,6 @@
 {
   "name": "feishu-codex-bridge",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "飞书工作台。通过官方 CLI 连接飞书，按需授权并操作文档、表格、消息、日历、审批与其他业务。",
   "author": {
     "name": "Feishu Workspace MCP Contributors"
