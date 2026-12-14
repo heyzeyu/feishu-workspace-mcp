@@ -1,0 +1,19 @@
+{
+  "name": "feishu-codex-bridge",
+  "version": "0.2.1",
+  "private": true,
+  "type": "module",
+  "description": "Feishu Workspace MCP for the official CLI",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/heyzeyu/feishu-workspace-mcp.git",
+    "directory": "plugins/feishu-codex-bridge"
+  }
+}

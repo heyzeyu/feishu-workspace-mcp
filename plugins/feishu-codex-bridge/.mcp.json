@@ -1,0 +1,26 @@
+{
+  "mcpServers": {
+    "feishu": {
+      "command": "node",
+      "args": [
+        "./mcp/server.mjs"
+      ],
+      "cwd": ".",
+      "env_vars": [
+        "PATH",
+        "LARK_CLI_PATH",
+        "LARKSUITE_CLI_CONFIG_DIR",
+        "LARKSUITE_CLI_PROFILE",
+        "FEISHU_BRIDGE_CACHE_DIR",
+        "FEISHU_BRIDGE_PROJECTS_DIR",
+        "FEISHU_BRIDGE_FILES_DIR",
+        "FEISHU_BRIDGE_SECRET_MEETING_PASSWORD",
+        "HTTPS_PROXY",
+        "HTTP_PROXY",
+        "NO_PROXY"
+      ],
+      "startup_timeout_sec": 15,
+      "tool_timeout_sec": 240
+    }
+  }
+}

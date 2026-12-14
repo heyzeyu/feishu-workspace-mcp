@@ -1,0 +1,478 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { mkdtemp, writeFile, readFile, symlink, rm } from "node:fs/promises";
+import os from "node:os";
+import path from "node:path";
+import { TOOL_DEFINITIONS, callTool } from "../mcp/server.mjs";
+import { catalog, discover, describe } from "../mcp/catalog.mjs";
+import { execute, compile } from "../mcp/commands.mjs";
+import {
+  connection,
+  selectScopes,
+  officialURL,
+  READ_SCOPES,
+} from "../mcp/connection.mjs";
+import { Problem, redact, runProcess } from "../mcp/runtime.mjs";
+import { terminalPlan, launchTerminal } from "../mcp/terminal.mjs";
+import { localOperation } from "../mcp/local.mjs";
+const write = "write_feishu_command",
+  read = "read_feishu_command",
+  api = "call_feishu_openapi",
+  stream = "listen_feishu_events";
+const cells = {
+  command: "sheets +cells-set",
+  identity: "user",
+  parameters: {
+    url: "https://example.feishu.cn/sheets/shtSample",
+    "sheet-id": "sample",
+    range: "B2",
+    cells: [[{ value: 2 }]],
+  },
+};
+const chat = {
+  command: "im +messages-send",
+  identity: "user",
+  parameters: { "chat-id": "sample", text: "hi" },
+};
+const result = (x) => ({ stdout: JSON.stringify(x), stderr: "" });
+const noop = async () => {
+  assert.fail("Unexpected CLI execution");
+};
+test("complete inventory and stable paging", () => {
+  assert.equal(TOOL_DEFINITIONS.length, 18);
+  assert.equal(catalog.events.length, 26);
+  assert.equal(catalog.domains.length, 23);
+  assert.equal(discover({}).total, 834);
+  assert.equal(discover({ domain: "sheets" }).total, 98);
+  assert.equal(discover({ domain: "base" }).total, 117);
+  assert.equal(discover({ mode: "mcp" }).total, 783);
+  assert.equal(discover({ mode: "local" }).total, 17);
+  assert(
+    discover({ query: "回填" }).items.some(
+      (x) => x.command === "sheets +cells-set",
+    ),
+  );
+  assert.equal(discover({ query: "sheets", limit: 1 }).next_offset, 1);
+  assert.throws(() => discover({ offset: -1 }));
+  assert.throws(() => discover({ limit: 1000 }));
+});
+test("contracts include scopes, identity, flags and nested schemas", async () => {
+  const d = await describe({ command: "sheets +cells-set" }, noop);
+  assert.equal(d.tool, write);
+  assert(d.composite_schema);
+  assert(d.scopes.common.includes("sheets:spreadsheet:write_only"));
+  const r = await describe(
+    { command: "sheets +cells-set", detail: "schema", flag_name: "cells" },
+    async (v) => {
+      assert.deepEqual(v, [
+        "sheets",
+        "+cells-set",
+        "--print-schema",
+        "--flag-name=cells",
+      ]);
+      return result({ type: "array" });
+    },
+  );
+  assert.equal(r.data.type, "array");
+  const t = await describe({ command: "approval tasks approve" }, noop);
+  assert(t.inputSchema.properties.data);
+  assert.equal(t.risk, "high-risk-write");
+  await assert.rejects(
+    describe(
+      {
+        command: "sheets +cells-set",
+        detail: "schema",
+        flag_name: "../../oops",
+      },
+      noop,
+    ),
+  );
+});
+test("pure preview cannot start processes or submit", async () => {
+  const r = await execute(write, { ...chat, dry_run: true }, noop);
+  assert.equal(r.submitted, false);
+  assert.equal(r.preview, "local_only");
+  assert(r.confirmation_required);
+});
+test("structured argv and string arrays preserve semantics", () => {
+  const v = compile(write, cells);
+  assert(v.argv.includes('--cells=[[{"value":2}]]'));
+  assert(!v.argv.includes("--yes"));
+  const p = {
+    command: "sheets +cells-get",
+    identity: "user",
+    parameters: { range: "B1", include: "value,formula" },
+  };
+  assert.deepEqual(
+    compile(read, p).argv,
+    compile(read, {
+      ...p,
+      parameters: { ...p.parameters, include: ["value", "formula"] },
+    }).argv,
+  );
+  assert(
+    compile(write, {
+      ...chat,
+      confirmed: true,
+      parameters: { ...chat.parameters, text: "--profile=bad" },
+    }).argv.includes("--text=--profile=bad"),
+  );
+  assert(
+    compile(write, {
+      command: "base +record-batch-update",
+      identity: "user",
+      parameters: {
+        "base-token": "dummy",
+        "table-id": "tblSample",
+        json: { update_records: { a: { b: 1 } } },
+      },
+    }).argv.some((v) => v.startsWith("--json={")),
+  );
+});
+test("read/write, global arguments, account and secret boundaries", () => {
+  assert.throws(() => compile(read, cells));
+  assert.throws(() => compile(write, { ...cells, identity: "any" }));
+  for (const k of [
+    "as",
+    "profile",
+    "yes",
+    "--yes",
+    "jq",
+    "format",
+    "debug",
+    "access_token",
+    "secret",
+    "dry-run",
+    "print-schema",
+    "from-clipboard",
+  ])
+    assert.throws(
+      () =>
+        compile(write, {
+          ...cells,
+          parameters: { ...cells.parameters, [k]: true },
+        }),
+      k,
+    );
+  assert.throws(() => compile(write, { ...chat, confirmed: "true" }));
+  assert.throws(() =>
+    compile(read, { command: "config remove", identity: "user" }),
+  );
+  assert.throws(() => compile(write, { ...cells, profile: "--option" }));
+  assert.throws(() =>
+    compile(read, {
+      command: "apps +env-list",
+      identity: "user",
+      parameters: { "app-id": "x", "include-values": true },
+    }),
+  );
+});
+test("confirm high-risk writes and external actions only explicitly", () => {
+  assert.throws(
+    () => compile(write, chat),
+    (e) => e.code === "CONFIRMATION_REQUIRED",
+  );
+  assert(!compile(write, { ...chat, confirmed: true }).argv.includes("--yes"));
+  const a = {
+    command: "im messages delete",
+    identity: "user",
+    parameters: { "message-id": "om_example" },
+  };
+  assert.throws(
+    () => compile(write, a),
+    (e) => e.code === "CONFIRMATION_REQUIRED",
+  );
+  assert.equal(compile(write, { ...a, confirmed: true }).argv.at(-1), "--yes");
+  assert(
+    !compile(write, {
+      ...a,
+      confirmed: true,
+      dry_run: true,
+      native_preview: true,
+    }).argv.includes("--yes"),
+  );
+});
+test("read back every mutation, do not replay unknowns", async () => {
+  const r = await execute(write, cells, async () => result({ ok: true }));
+  assert.equal(r.mutation.verification, "read_back_required");
+  let n = 0;
+  await assert.rejects(
+    execute(write, cells, async () => {
+      n++;
+      throw new Problem("TIMEOUT", "timeout");
+    }),
+    (e) => e.code === "MUTATION_OUTCOME_UNKNOWN",
+  );
+  assert.equal(n, 1);
+  await assert.rejects(
+    execute(write, cells, async () => {
+      throw new Problem("CONFIRMATION_REQUIRED", "stop");
+    }),
+    (e) => e.code === "CONFIRMATION_REQUIRED",
+  );
+});
+test("raw OpenAPI requests stay on business paths with bounded pages", async () => {
+  const a = {
+    method: "GET",
+    path: "/open-apis/calendar/v4/calendars",
+    identity: "user",
+  };
+  assert.equal((await execute(api, a, noop)).preview, "local_only");
+  for (const v of [
+    "https://example.org",
+    "/open-apis/../x",
+    "/open-apis/abc%2Fxyz",
+    "/open-apis/auth/v3/token",
+    "/open-apis/x?debug=true",
+    "//example",
+  ])
+    assert.throws(() => compile(api, { ...a, path: v }));
+  assert.throws(() => compile(api, { ...a, dry_run: false }));
+  assert.throws(() => compile(api, { ...a, parameters: { "page-limit": 0 } }));
+});
+test("bounded event key and mail adapters", () => {
+  const a = {
+    command: "event consume",
+    identity: "bot",
+    event_key: "im.message.receive_v1",
+  };
+  assert(compile(stream, a).argv.includes("--timeout=15s"));
+  assert.throws(() => compile(stream, { ...a, seconds: 400 }));
+  assert.throws(() => compile(stream, { ...a, event_key: "missing" }));
+  assert.throws(() => compile(stream, { ...a, dry_run: false }));
+  assert.throws(() =>
+    compile(read, { command: "mail +watch", identity: "user" }),
+  );
+});
+test("isolated local files, no overwrite or symlink input", async (t) => {
+  const root = await mkdtemp(path.join(os.tmpdir(), "feishu-test-"));
+  process.env.FEISHU_BRIDGE_FILES_DIR = root;
+  t.after(async () => {
+    delete process.env.FEISHU_BRIDGE_FILES_DIR;
+    await rm(root, { recursive: true, force: true });
+  });
+  await writeFile(path.join(root, "demo.csv"), "original");
+  await symlink("demo.csv", path.join(root, "link.csv"));
+  for (const s of ["/tmp/f", "../escape", "link.csv", ".hidden"])
+    await assert.rejects(execute(write, { ...cells, input_files: [s] }, noop));
+  const r = await execute(
+    write,
+    { ...cells, input_files: ["demo.csv"] },
+    async (_, { cwd }) => {
+      assert.equal(
+        await readFile(path.join(cwd, "demo.csv"), "utf8"),
+        "original",
+      );
+      await writeFile(path.join(cwd, "out.csv"), "ok");
+      return result({ ok: true });
+    },
+  );
+  assert(r.local_files[0].verified_nonempty);
+  assert.equal(await readFile(path.join(root, "demo.csv"), "utf8"), "original");
+  assert.throws(() =>
+    compile(write, { ...cells, parameters: { cells: "@other.json" } }),
+  );
+  assert.throws(() =>
+    compile(write, {
+      ...cells,
+      parameters: { cells: { value: "file:///etc/hosts" } },
+    }),
+  );
+});
+test("one stdin source and sensitive output redaction", () => {
+  assert.throws(() => compile(write, { ...cells, stdin: "unused" }));
+  assert(
+    compile(write, {
+      ...cells,
+      parameters: { ...cells.parameters, cells: "-" },
+      stdin: "[]",
+    }).argv.includes("--cells=-"),
+  );
+  const clean = JSON.stringify(
+    redact({
+      access_token: "forbidden",
+      inner: [{ appSecret: "forbidden", file_token: "preserved" }],
+      text: "Bearer forbidden",
+    }),
+  );
+  assert(!clean.includes("forbidden"));
+  assert(clean.includes("preserved"));
+});
+test("CLI exit code 10, timeout and opaque failures", async () => {
+  await assert.rejects(
+    runProcess(process.execPath, ["-e", "process.exit(10)"]),
+    (e) => e.code === "CONFIRMATION_REQUIRED",
+  );
+  await assert.rejects(
+    runProcess(process.execPath, ["-e", "setTimeout(()=>{},4000)"], {
+      timeoutMs: 45,
+    }),
+    (e) => e.code === "TIMEOUT",
+  );
+  const r = await callTool(
+    read,
+    { command: "sheets +workbook-info", identity: "user" },
+    {
+      run: async () => {
+        throw Error("not-for-output");
+      },
+    },
+  );
+  assert(r.isError);
+  assert(!JSON.stringify(r).includes("not-for-output"));
+});
+test("private workflows preflight without secrets", async () => {
+  const p = {
+    command: "profile add",
+    parameters: { "app-id": "fake", name: "work" },
+  };
+  assert.equal(terminalPlan(p).ask, "app-secret-stdin");
+  assert(!(await launchTerminal(p, noop)).submitted);
+  assert.throws(() =>
+    terminalPlan({
+      ...p,
+      parameters: { ...p.parameters, "app-secret": "fake" },
+    }),
+  );
+  await assert.rejects(launchTerminal({ ...p, dry_run: false }, noop));
+  await assert.rejects(
+    localOperation({ command: "event stop", parameters: { all: true } }, noop),
+  );
+  await assert.rejects(
+    localOperation({ command: "profile use", positionals: ["--debug"] }, noop),
+  );
+  await assert.rejects(
+    localOperation(
+      { command: "profile use", positionals: ["work"], dry_run: false },
+      noop,
+    ),
+  );
+});
+test("never start unrestricted authorization through an empty request", () => {
+  assert.deepEqual(selectScopes({}).scopes, READ_SCOPES);
+  assert.deepEqual(
+    selectScopes({ commands: ["docs +fetch", "sheets +csv-get"] }).scopes,
+    READ_SCOPES,
+  );
+  assert.throws(() => selectScopes({ domains: ["all"] }));
+  assert.throws(() => selectScopes({ scopes: ["--recommend"] }));
+  for (const u of [
+    "https://open.feishu.cn.evil.org",
+    "http://accounts.feishu.cn",
+    "https://user@accounts.feishu.cn/x",
+  ])
+    assert.throws(() => officialURL(u));
+});
+const link = "https://accounts.feishu.cn/verify?example=1";
+function harness({ ready = false, initial = false, missing = false } = {}) {
+  const calls = [];
+  let now = 0,
+    opens = 0;
+  const invoke = async (v, opt = {}) => {
+    calls.push(v);
+    if (v[0] === "profile") return result([]);
+    if (v[0] === "config") {
+      opt.onStderr("  " + link + "\n");
+      initial = false;
+      return result({});
+    }
+    if (v[1] === "status") {
+      if (initial) throw new Problem("NOT_CONFIGURED", "uninitialized");
+      const verified = v.includes("--verify");
+      return result({
+        identity: ready ? "user" : "bot",
+        verified,
+        identities: {
+          user: {
+            status: ready ? "ready" : "missing",
+            available: ready,
+            verified,
+            scope: missing ? READ_SCOPES[0] : READ_SCOPES.join(" "),
+            tokenStatus: ready ? "valid" : "missing",
+          },
+          bot: { status: "ready", available: true, verified },
+        },
+      });
+    }
+    if (v.includes("--no-wait"))
+      return result({
+        verification_url: link,
+        device_code: "private-value",
+        expires_in: 60,
+      });
+    if (v.some((t) => t.startsWith("--device-code="))) {
+      ready = true;
+      return result({
+        refresh_token_issued: false,
+        no_refresh_token: { message: "expires" },
+      });
+    }
+    throw Error("unexpected invocation");
+  };
+  const w = connection({
+    prepare: async () => {},
+    invoke,
+    now: () => now,
+    openBrowser: async () => {
+      opens++;
+    },
+    makeQR: async () => ({ type: "image", data: "example" }),
+  });
+  return {
+    calls,
+    start: (a = {}) => w.call("connect_feishu", a),
+    get: (s, a = {}) =>
+      w.call("get_feishu_connection", { session_id: s.session_id, ...a }),
+    cancel: (s) =>
+      w.call("cancel_feishu_connection", { session_id: s.session_id }),
+    expire: () => (now = 100000),
+    opens: () => opens,
+  };
+}
+const tick = () => new Promise((r) => setImmediate(r));
+test("QR login reuses one pending session, no device code in output, explicit completion and online check", async () => {
+  const h = harness(),
+    s = await h.start();
+  assert.equal(s.phase, "awaiting_user");
+  assert.equal(h.opens(), 1);
+  assert(!JSON.stringify(s).includes("private-value"));
+  assert.equal((await h.start()).session_id, s.session_id);
+  await h.get(s);
+  assert.equal(h.calls.length, 2);
+  assert(h.calls[1].includes("--scope=" + READ_SCOPES.join(" ")));
+  assert.equal((await h.get(s, { user_completed: true })).phase, "verifying");
+  await tick();
+  const v = await h.get(s);
+  assert.equal(v.phase, "ready");
+  assert(v.verified);
+  assert.equal(v.auto_refresh, false);
+  assert(!v.verification_url);
+  assert(h.calls.at(-1).includes("--verify"));
+});
+test("first-time app setup precedes separate user authorization", async () => {
+  const h = harness({ initial: true }),
+    s = await h.start();
+  await tick();
+  assert.equal((await h.get(s)).phase, "awaiting_user");
+  assert.equal(h.opens(), 2);
+  await h.cancel(s);
+});
+test("cancel, expiry, bot isolation and permission failure", async () => {
+  const h = harness();
+  const s = await h.start();
+  assert.equal((await h.cancel(s)).phase, "cancelled");
+  const s2 = await h.start();
+  assert.notEqual(s2.session_id, s.session_id);
+  h.expire();
+  assert.equal((await h.get(s2)).phase, "expired");
+  const b = harness();
+  assert.equal((await b.start({ identity: "bot" })).phase, "ready");
+  assert(!b.calls.some((v) => v[1] === "login"));
+  const a = harness({ ready: true });
+  assert((await a.start()).reused);
+  const p = harness({ missing: true });
+  const u = await p.start();
+  await p.get(u, { user_completed: true });
+  await tick();
+  assert.equal((await p.get(u)).phase, "permissions_missing");
+});

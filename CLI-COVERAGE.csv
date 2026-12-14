@@ -1,0 +1,835 @@
+﻿产品,命令,中文名称,官方风险,接入方式,工具,原生预览
+电子表格,sheets +cells-get,读取单元格、样式与公式,读取,通用读写,read_feishu_command,是
+电子表格,sheets +cells-set,写入值和公式、批量回填,写入,通用读写,write_feishu_command,是
+电子表格,sheets +workbook-info,读取工作簿与子表清单,读取,通用读写,read_feishu_command,是
+电子表格,sheets +batch-chart-create,批量创建图表,写入,通用读写,write_feishu_command,是
+电子表格,sheets +batch-chart-update,批量更新图表,写入,通用读写,write_feishu_command,是
+电子表格,sheets +batch-update,批量更新,高风险写入,通用读写,write_feishu_command,是
+电子表格,sheets +cells-batch-clear,批量清空区域,高风险写入,通用读写,write_feishu_command,是
+电子表格,sheets +cells-batch-set-style,批量设置样式,写入,通用读写,write_feishu_command,是
+电子表格,sheets +cells-clear,清空单元格,高风险写入,通用读写,write_feishu_command,是
+电子表格,sheets +cells-merge,合并单元格,写入,通用读写,write_feishu_command,是
+电子表格,sheets +cells-replace,查找替换,写入,通用读写,write_feishu_command,是
+电子表格,sheets +cells-search,查找单元格,读取,通用读写,read_feishu_command,是
+电子表格,sheets +cells-set-image,插入单元格图片,写入,通用读写,write_feishu_command,是
+电子表格,sheets +cells-set-style,设置单元格样式,写入,通用读写,write_feishu_command,是
+电子表格,sheets +cells-unmerge,取消合并,写入,通用读写,write_feishu_command,是
+电子表格,sheets +changeset-get,对比版本变更,读取,通用读写,read_feishu_command,是
+电子表格,sheets +chart-config-update,更新图表配置,写入,通用读写,write_feishu_command,是
+电子表格,sheets +chart-create,创建图表,写入,通用读写,write_feishu_command,是
+电子表格,sheets +chart-create-basic,创建基础图表,写入,通用读写,write_feishu_command,是
+电子表格,sheets +chart-data-update,更新图表数据,写入,通用读写,write_feishu_command,是
+电子表格,sheets +chart-delete,删除图表,高风险写入,通用读写,write_feishu_command,是
+电子表格,sheets +chart-list,列出图表,读取,通用读写,read_feishu_command,是
+电子表格,sheets +chart-update,更新图表,写入,通用读写,write_feishu_command,是
+电子表格,sheets +cols-resize,调整列宽,写入,通用读写,write_feishu_command,是
+电子表格,sheets +cond-format-create,新建条件格式,写入,通用读写,write_feishu_command,是
+电子表格,sheets +cond-format-delete,删除条件格式,高风险写入,通用读写,write_feishu_command,是
+电子表格,sheets +cond-format-list,列出条件格式,读取,通用读写,read_feishu_command,是
+电子表格,sheets +cond-format-result-get,查看条件格式结果,读取,通用读写,read_feishu_command,是
+电子表格,sheets +cond-format-update,更新条件格式,写入,通用读写,write_feishu_command,是
+电子表格,sheets +csv-get,读取CSV,读取,通用读写,read_feishu_command,是
+电子表格,sheets +csv-put,写入CSV,写入,通用读写,write_feishu_command,是
+电子表格,sheets +dim-delete,删除行列,高风险写入,通用读写,write_feishu_command,是
+电子表格,sheets +dim-freeze,冻结行列,写入,通用读写,write_feishu_command,是
+电子表格,sheets +dim-group,分组行列,写入,通用读写,write_feishu_command,是
+电子表格,sheets +dim-hide,隐藏行列,写入,通用读写,write_feishu_command,是
+电子表格,sheets +dim-insert,插入行列,写入,通用读写,write_feishu_command,是
+电子表格,sheets +dim-move,移动行列,写入,通用读写,write_feishu_command,是
+电子表格,sheets +dim-ungroup,取消分组,写入,通用读写,write_feishu_command,是
+电子表格,sheets +dim-unhide,取消隐藏行列,写入,通用读写,write_feishu_command,是
+电子表格,sheets +dropdown-delete,删除下拉选项,高风险写入,通用读写,write_feishu_command,是
+电子表格,sheets +dropdown-get,查看下拉选项,读取,通用读写,read_feishu_command,是
+电子表格,sheets +dropdown-set,设置下拉选项,写入,通用读写,write_feishu_command,是
+电子表格,sheets +dropdown-update,更新下拉选项,写入,通用读写,write_feishu_command,是
+电子表格,sheets +filter-create,创建筛选器,写入,通用读写,write_feishu_command,是
+电子表格,sheets +filter-delete,删除筛选器,高风险写入,通用读写,write_feishu_command,是
+电子表格,sheets +filter-list,列出筛选器,读取,通用读写,read_feishu_command,是
+电子表格,sheets +filter-update,更新筛选器,写入,通用读写,write_feishu_command,是
+电子表格,sheets +filter-view-create,创建筛选视图,写入,通用读写,write_feishu_command,是
+电子表格,sheets +filter-view-delete,删除筛选视图,高风险写入,通用读写,write_feishu_command,是
+电子表格,sheets +filter-view-list,列出筛选视图,读取,通用读写,read_feishu_command,是
+电子表格,sheets +filter-view-update,更新筛选视图,写入,通用读写,write_feishu_command,是
+电子表格,sheets +float-image-create,添加浮动图片,写入,通用读写,write_feishu_command,是
+电子表格,sheets +float-image-delete,删除浮动图片,高风险写入,通用读写,write_feishu_command,是
+电子表格,sheets +float-image-list,列出浮动图片,读取,通用读写,read_feishu_command,是
+电子表格,sheets +float-image-update,更新浮动图片,写入,通用读写,write_feishu_command,是
+电子表格,sheets +formula-verify,校验公式,读取,通用读写,read_feishu_command,是
+电子表格,sheets +history-list,浏览历史版本,读取,通用读写,read_feishu_command,是
+电子表格,sheets +history-revert,回滚版本,高风险写入,通用读写,write_feishu_command,是
+电子表格,sheets +history-revert-status,查询回滚进度,读取,通用读写,read_feishu_command,是
+电子表格,sheets +pivot-create,创建数据透视表,写入,通用读写,write_feishu_command,是
+电子表格,sheets +pivot-delete,删除数据透视表,高风险写入,通用读写,write_feishu_command,是
+电子表格,sheets +pivot-list,列出数据透视表,读取,通用读写,read_feishu_command,是
+电子表格,sheets +pivot-update,更新数据透视表,写入,通用读写,write_feishu_command,是
+电子表格,sheets +range-copy,复制区域,写入,通用读写,write_feishu_command,是
+电子表格,sheets +range-fill,填充区域,写入,通用读写,write_feishu_command,是
+电子表格,sheets +range-move,移动区域,写入,通用读写,write_feishu_command,是
+电子表格,sheets +range-sort,排序,写入,通用读写,write_feishu_command,是
+电子表格,sheets +revision-get,读取版本号,读取,通用读写,read_feishu_command,是
+电子表格,sheets +rows-resize,调整行高,写入,通用读写,write_feishu_command,是
+电子表格,sheets +sheet-copy,复制工作表,写入,通用读写,write_feishu_command,是
+电子表格,sheets +sheet-create,创建工作表,写入,通用读写,write_feishu_command,是
+电子表格,sheets +sheet-delete,删除工作表,高风险写入,通用读写,write_feishu_command,是
+电子表格,sheets +sheet-hide,隐藏工作表,写入,通用读写,write_feishu_command,是
+电子表格,sheets +sheet-hide-gridline,隐藏网格线,写入,通用读写,write_feishu_command,是
+电子表格,sheets +sheet-info,读取行列与合并区,读取,通用读写,read_feishu_command,是
+电子表格,sheets +sheet-move,移动工作表,写入,通用读写,write_feishu_command,是
+电子表格,sheets +sheet-rename,重命名工作表,写入,通用读写,write_feishu_command,是
+电子表格,sheets +sheet-set-tab-color,设置标签颜色,写入,通用读写,write_feishu_command,是
+电子表格,sheets +sheet-show-gridline,显示网格线,写入,通用读写,write_feishu_command,是
+电子表格,sheets +sheet-unhide,取消隐藏工作表,写入,通用读写,write_feishu_command,是
+电子表格,sheets +sparkline-create,创建迷你图,写入,通用读写,write_feishu_command,是
+电子表格,sheets +sparkline-delete,删除迷你图,高风险写入,通用读写,write_feishu_command,是
+电子表格,sheets +sparkline-list,列出迷你图,读取,通用读写,read_feishu_command,是
+电子表格,sheets +sparkline-update,更新迷你图,写入,通用读写,write_feishu_command,是
+电子表格,sheets +styles-put,批量排版,写入,通用读写,write_feishu_command,是
+电子表格,sheets +table-get,按类型读取表格,读取,通用读写,read_feishu_command,是
+电子表格,sheets +table-put,按类型写入表格,写入,通用读写,write_feishu_command,是
+电子表格,sheets +workbook-create,创建工作簿,写入,通用读写,write_feishu_command,是
+电子表格,sheets +workbook-export,导出Excel或CSV,读取,通用读写,read_feishu_command,是
+电子表格,sheets +workbook-import,导入Excel或CSV,写入,通用读写,write_feishu_command,是
+电子表格,sheets spreadsheet.sheet.filters create,创建筛选,写入,通用读写,write_feishu_command,是
+电子表格,sheets spreadsheet.sheet.filters delete,删除筛选,高风险写入,通用读写,write_feishu_command,是
+电子表格,sheets spreadsheet.sheet.filters get,获取筛选,读取,通用读写,read_feishu_command,是
+电子表格,sheets spreadsheet.sheet.filters update,更新筛选,写入,通用读写,write_feishu_command,是
+电子表格,sheets spreadsheet.sheets find,查找单元格,读取,通用读写,read_feishu_command,是
+电子表格,sheets spreadsheets create,创建电子表格,写入,通用读写,write_feishu_command,是
+电子表格,sheets spreadsheets get,获取电子表格信息,读取,通用读写,read_feishu_command,是
+电子表格,sheets spreadsheets patch,修改电子表格属性,写入,通用读写,write_feishu_command,是
+多维表格,base +advperm-disable,关闭高级权限,高风险写入,通用读写,write_feishu_command,是
+多维表格,base +advperm-enable,启用高级权限,写入,通用读写,write_feishu_command,是
+多维表格,base +app-block-create,创建应用组件,写入,通用读写,write_feishu_command,是
+多维表格,base +app-block-get,获取应用组件,读取,通用读写,read_feishu_command,是
+多维表格,base +app-block-get-data,获取应用组件数据,读取,通用读写,read_feishu_command,是
+多维表格,base +app-block-list,列出应用组件,读取,通用读写,read_feishu_command,是
+多维表格,base +app-block-update,更新应用组件,写入,通用读写,write_feishu_command,是
+多维表格,base +app-create,创建应用,写入,通用读写,write_feishu_command,是
+多维表格,base +app-get,获取应用,读取,通用读写,read_feishu_command,是
+多维表格,base +app-page-create,创建应用页面,写入,通用读写,write_feishu_command,是
+多维表格,base +app-page-delete,删除应用页面,高风险写入,通用读写,write_feishu_command,是
+多维表格,base +app-page-get,获取应用页面,读取,通用读写,read_feishu_command,是
+多维表格,base +app-page-list,列出应用页面,读取,通用读写,read_feishu_command,是
+多维表格,base +app-page-update,更新应用页面,写入,通用读写,write_feishu_command,是
+多维表格,base +base-block-create,创建区块,写入,通用读写,write_feishu_command,是
+多维表格,base +base-block-delete,删除区块,高风险写入,通用读写,write_feishu_command,是
+多维表格,base +base-block-list,列出区块,读取,通用读写,read_feishu_command,是
+多维表格,base +base-block-move,移动区块,写入,通用读写,write_feishu_command,是
+多维表格,base +base-block-rename,重命名区块,写入,通用读写,write_feishu_command,是
+多维表格,base +base-copy,复制多维表格,写入,通用读写,write_feishu_command,是
+多维表格,base +base-create,创建多维表格,写入,通用读写,write_feishu_command,是
+多维表格,base +base-get,查看多维表格,读取,通用读写,read_feishu_command,是
+多维表格,base +button-rule-bind,绑定按钮规则,写入,通用读写,write_feishu_command,是
+多维表格,base +button-rule-get,查看按钮规则,读取,通用读写,read_feishu_command,是
+多维表格,base +button-rule-unbind,解绑按钮规则,写入,通用读写,write_feishu_command,是
+多维表格,base +dashboard-arrange,调整仪表盘布局,写入,通用读写,write_feishu_command,是
+多维表格,base +dashboard-block-create,新建仪表盘组件,写入,通用读写,write_feishu_command,是
+多维表格,base +dashboard-block-delete,删除仪表盘组件,高风险写入,通用读写,write_feishu_command,是
+多维表格,base +dashboard-block-get,查看仪表盘组件,读取,通用读写,read_feishu_command,是
+多维表格,base +dashboard-block-get-data,查询仪表盘组件数据,读取,通用读写,read_feishu_command,是
+多维表格,base +dashboard-block-list,列出仪表盘组件,读取,通用读写,read_feishu_command,是
+多维表格,base +dashboard-block-update,更新仪表盘组件,写入,通用读写,write_feishu_command,是
+多维表格,base +dashboard-create,创建仪表盘,写入,通用读写,write_feishu_command,是
+多维表格,base +dashboard-delete,删除仪表盘,高风险写入,通用读写,write_feishu_command,是
+多维表格,base +dashboard-get,读取仪表盘,读取,通用读写,read_feishu_command,是
+多维表格,base +dashboard-list,列出仪表盘,读取,通用读写,read_feishu_command,是
+多维表格,base +dashboard-share-get,读取仪表盘分享配置,读取,通用读写,read_feishu_command,是
+多维表格,base +dashboard-share-update,更新仪表盘分享配置,写入,通用读写,write_feishu_command,是
+多维表格,base +dashboard-update,更新仪表盘,写入,通用读写,write_feishu_command,是
+多维表格,base +data-query,查询数据,读取,通用读写,read_feishu_command,是
+多维表格,base +field-create,创建字段,写入,通用读写,write_feishu_command,是
+多维表格,base +field-delete,删除字段,高风险写入,通用读写,write_feishu_command,是
+多维表格,base +field-extension-get,查看字段扩展,读取,通用读写,read_feishu_command,是
+多维表格,base +field-extension-update,更新字段扩展,高风险写入,通用读写,write_feishu_command,是
+多维表格,base +field-extension-update-cells,更新字段扩展单元格,高风险写入,通用读写,write_feishu_command,是
+多维表格,base +field-get,查看字段,读取,通用读写,read_feishu_command,是
+多维表格,base +field-list,列出字段,读取,通用读写,read_feishu_command,是
+多维表格,base +field-search-options,搜索字段选项,读取,通用读写,read_feishu_command,是
+多维表格,base +field-update,更新字段,高风险写入,通用读写,write_feishu_command,是
+多维表格,base +form-create,创建表单,写入,通用读写,write_feishu_command,是
+多维表格,base +form-delete,删除表单,高风险写入,通用读写,write_feishu_command,是
+多维表格,base +form-detail,表单详情,读取,通用读写,read_feishu_command,是
+多维表格,base +form-get,获取表单,读取,通用读写,read_feishu_command,是
+多维表格,base +form-list,列出表单,读取,通用读写,read_feishu_command,是
+多维表格,base +form-questions-create,创建表单问题,写入,通用读写,write_feishu_command,是
+多维表格,base +form-questions-delete,删除表单问题,高风险写入,通用读写,write_feishu_command,是
+多维表格,base +form-questions-list,列出表单问题,读取,通用读写,read_feishu_command,是
+多维表格,base +form-questions-update,更新表单问题,写入,通用读写,write_feishu_command,是
+多维表格,base +form-share-get,读取表单分享配置,读取,通用读写,read_feishu_command,是
+多维表格,base +form-share-update,更新表单分享配置,写入,通用读写,write_feishu_command,是
+多维表格,base +form-submit,提交表单,高风险写入,通用读写,write_feishu_command,是
+多维表格,base +form-update,更新表单,写入,通用读写,write_feishu_command,是
+多维表格,base +record-batch-create,批量新增记录,写入,通用读写,write_feishu_command,是
+多维表格,base +record-batch-update,批量更新记录,写入,通用读写,write_feishu_command,是
+多维表格,base +record-delete,删除记录,高风险写入,通用读写,write_feishu_command,是
+多维表格,base +record-download-attachment,下载记录附件,读取,通用读写,read_feishu_command,是
+多维表格,base +record-get,读取记录,读取,通用读写,read_feishu_command,是
+多维表格,base +record-history-list,查看记录历史,读取,通用读写,read_feishu_command,是
+多维表格,base +record-list,列出记录,读取,通用读写,read_feishu_command,是
+多维表格,base +record-remove-attachment,移除记录附件,高风险写入,通用读写,write_feishu_command,是
+多维表格,base +record-search,搜索记录,读取,通用读写,read_feishu_command,是
+多维表格,base +record-share-link-create,创建记录分享链接,读取,通用读写,write_feishu_command,是
+多维表格,base +record-upload-attachment,上传记录附件,写入,通用读写,write_feishu_command,是
+多维表格,base +record-upsert,新增或更新记录,写入,通用读写,write_feishu_command,是
+多维表格,base +role-create,创建角色,写入,通用读写,write_feishu_command,是
+多维表格,base +role-delete,删除角色,高风险写入,通用读写,write_feishu_command,是
+多维表格,base +role-get,读取角色,读取,通用读写,read_feishu_command,是
+多维表格,base +role-list,列出角色,读取,通用读写,read_feishu_command,是
+多维表格,base +role-update,更新角色,高风险写入,通用读写,write_feishu_command,是
+多维表格,base +table-copy,复制数据表,写入,通用读写,write_feishu_command,是
+多维表格,base +table-copy-status,查询复制状态,读取,通用读写,read_feishu_command,是
+多维表格,base +table-create,创建数据表,写入,通用读写,write_feishu_command,是
+多维表格,base +table-delete,删除数据表,高风险写入,通用读写,write_feishu_command,是
+多维表格,base +table-get,读取数据表,读取,通用读写,read_feishu_command,是
+多维表格,base +table-list,列出数据表,读取,通用读写,read_feishu_command,是
+多维表格,base +table-update,更新数据表,写入,通用读写,write_feishu_command,是
+多维表格,base +template-categories,模板分类,读取,通用读写,read_feishu_command,是
+多维表格,base +template-list,列出模板,读取,通用读写,read_feishu_command,是
+多维表格,base +template-search,搜索模板,读取,通用读写,read_feishu_command,是
+多维表格,base +title-resolve,解析标题,读取,通用读写,read_feishu_command,是
+多维表格,base +url-resolve,解析链接,读取,通用读写,read_feishu_command,是
+多维表格,base +view-create,创建视图,写入,通用读写,write_feishu_command,是
+多维表格,base +view-delete,删除视图,高风险写入,通用读写,write_feishu_command,是
+多维表格,base +view-get,读取视图,读取,通用读写,read_feishu_command,是
+多维表格,base +view-get-card,获取卡片设置,读取,通用读写,read_feishu_command,是
+多维表格,base +view-get-filter,获取筛选条件,读取,通用读写,read_feishu_command,是
+多维表格,base +view-get-group,获取分组,读取,通用读写,read_feishu_command,是
+多维表格,base +view-get-sort,获取排序,读取,通用读写,read_feishu_command,是
+多维表格,base +view-get-timebar,获取时间条,读取,通用读写,read_feishu_command,是
+多维表格,base +view-get-visible-fields,获取可见字段,读取,通用读写,read_feishu_command,是
+多维表格,base +view-list,列出视图,读取,通用读写,read_feishu_command,是
+多维表格,base +view-rename,重命名视图,写入,通用读写,write_feishu_command,是
+多维表格,base +view-set-card,设置卡片,写入,通用读写,write_feishu_command,是
+多维表格,base +view-set-filter,设置筛选条件,写入,通用读写,write_feishu_command,是
+多维表格,base +view-set-group,设置分组,写入,通用读写,write_feishu_command,是
+多维表格,base +view-set-sort,设置排序,写入,通用读写,write_feishu_command,是
+多维表格,base +view-set-timebar,设置时间条,写入,通用读写,write_feishu_command,是
+多维表格,base +view-set-visible-fields,设置可见字段,写入,通用读写,write_feishu_command,是
+多维表格,base +workflow-create,创建工作流,写入,通用读写,write_feishu_command,是
+多维表格,base +workflow-disable,停用工作流,写入,通用读写,write_feishu_command,是
+多维表格,base +workflow-enable,启用工作流,写入,通用读写,write_feishu_command,是
+多维表格,base +workflow-get,读取工作流,读取,通用读写,read_feishu_command,是
+多维表格,base +workflow-list,列出工作流,读取,通用读写,read_feishu_command,是
+多维表格,base +workflow-update,更新工作流,写入,通用读写,write_feishu_command,是
+多维表格,base +workspace-create,创建工作空间,写入,通用读写,write_feishu_command,是
+多维表格,base +workspace-entity-list,列出工作空间实体,读取,通用读写,read_feishu_command,是
+多维表格,base +workspace-move-in,移入工作空间,写入,通用读写,write_feishu_command,是
+云文档,docs +create,创建文档,写入,通用读写,write_feishu_command,是
+云文档,docs +fetch,读取文档,读取,通用读写,read_feishu_command,是
+云文档,docs +history-list,查看历史版本,读取,通用读写,read_feishu_command,是
+云文档,docs +history-revert,回滚版本,写入,通用读写,write_feishu_command,是
+云文档,docs +history-revert-status,查询回滚进度,读取,通用读写,read_feishu_command,是
+云文档,docs +media-download,下载媒体,读取,通用读写,read_feishu_command,是
+云文档,docs +media-insert,插入媒体,写入,通用读写,write_feishu_command,是
+云文档,docs +media-preview,预览媒体,读取,通用读写,read_feishu_command,是
+云文档,docs +media-upload,上传媒体,写入,通用读写,write_feishu_command,是
+云文档,docs +resource-delete,删除文档资源,写入,通用读写,write_feishu_command,是
+云文档,docs +resource-download,下载文档资源,读取,通用读写,read_feishu_command,是
+云文档,docs +resource-update,更新文档资源,写入,通用读写,write_feishu_command,是
+云文档,docs +script,文档草稿与预检,读取,通用读写,write_feishu_command,是
+云文档,docs +search,搜索文档,读取,通用读写,read_feishu_command,是
+云文档,docs +update,修改或追加文档,写入,通用读写,write_feishu_command,是
+云文档,docs +whiteboard-update,更新画板,写入,通用读写,write_feishu_command,是
+云空间,drive +add-comment,添加评论,写入,通用读写,write_feishu_command,是
+云空间,drive +add-reply,添加回复,写入,通用读写,write_feishu_command,是
+云空间,drive +apply-permission,申请权限,写入,通用读写,write_feishu_command,是
+云空间,drive +batch-query-comments,批量查询评论,读取,通用读写,read_feishu_command,是
+云空间,drive +copy,复制文件,写入,通用读写,write_feishu_command,是
+云空间,drive +cover,文档封面,读取,通用读写,read_feishu_command,是
+云空间,drive +create-folder,创建文件夹,写入,通用读写,write_feishu_command,是
+云空间,drive +create-shortcut,创建快捷方式,写入,通用读写,write_feishu_command,是
+云空间,drive +delete,删除文件,高风险写入,通用读写,write_feishu_command,是
+云空间,drive +delete-reply,删除回复,高风险写入,通用读写,write_feishu_command,是
+云空间,drive +download,下载文件,读取,通用读写,read_feishu_command,是
+云空间,drive +export,导出文件,读取,通用读写,read_feishu_command,是
+云空间,drive +export-download,下载导出结果,读取,通用读写,read_feishu_command,是
+云空间,drive +import,导入文件,写入,通用读写,write_feishu_command,是
+云空间,drive +inspect,解析链接和知识库节点,读取,通用读写,read_feishu_command,是
+云空间,drive +list-comments,列出评论,读取,通用读写,read_feishu_command,是
+云空间,drive +list-replies,列出回复,读取,通用读写,read_feishu_command,是
+云空间,drive +member-add,添加协作者,高风险写入,通用读写,write_feishu_command,是
+云空间,drive +member-list,列出协作者,读取,通用读写,read_feishu_command,是
+云空间,drive +member-remove,移除协作者,高风险写入,通用读写,write_feishu_command,是
+云空间,drive +move,移动文件,写入,通用读写,write_feishu_command,是
+云空间,drive +permission-get-setting,查看权限设置,读取,通用读写,read_feishu_command,是
+云空间,drive +preview,预览文件,读取,通用读写,read_feishu_command,是
+云空间,drive +pull,拉取文件,写入,项目操作,run_feishu_local_operation,是
+云空间,drive +push,推送文件,写入,项目操作,run_feishu_local_operation,是
+云空间,drive +react-reply,回应回复,写入,通用读写,write_feishu_command,是
+云空间,drive +resolve-comment,解决评论,写入,通用读写,write_feishu_command,是
+云空间,drive +restore-comment,恢复评论,写入,通用读写,write_feishu_command,是
+云空间,drive +search,搜索文件,读取,通用读写,read_feishu_command,是
+云空间,drive +secure-label-list,列出密级,读取,通用读写,read_feishu_command,是
+云空间,drive +secure-label-update,更新密级,写入,通用读写,write_feishu_command,是
+云空间,drive +status,查看状态,读取,项目操作,run_feishu_local_operation,是
+云空间,drive +sync,同步文件,写入,项目操作,run_feishu_local_operation,是
+云空间,drive +task_result,查询任务结果,读取,通用读写,read_feishu_command,是
+云空间,drive +update-reply,编辑回复,写入,通用读写,write_feishu_command,是
+云空间,drive +update-title,更新标题,写入,通用读写,write_feishu_command,是
+云空间,drive +upload,上传文件,写入,通用读写,write_feishu_command,是
+云空间,drive +version-delete,删除版本,高风险写入,通用读写,write_feishu_command,是
+云空间,drive +version-get,查看版本,读取,通用读写,read_feishu_command,是
+云空间,drive +version-history,列出历史版本,读取,通用读写,read_feishu_command,是
+云空间,drive +version-revert,恢复版本,写入,通用读写,write_feishu_command,是
+云空间,drive file.comment.reply.reactions update_reaction,添加/取消表情回应,写入,通用读写,write_feishu_command,是
+云空间,drive file.comment.replys create,添加回复,写入,通用读写,write_feishu_command,是
+云空间,drive file.comment.replys delete,删除回复,高风险写入,通用读写,write_feishu_command,是
+云空间,drive file.comment.replys list,获取回复信息,读取,通用读写,read_feishu_command,是
+云空间,drive file.comment.replys update,更新回复的内容,写入,通用读写,write_feishu_command,是
+云空间,drive file.comments batch_query,批量获取评论,读取,通用读写,read_feishu_command,是
+云空间,drive file.comments create_v2,开放平台：添加评论(V2),写入,通用读写,write_feishu_command,是
+云空间,drive file.comments list,获取云文档所有评论,读取,通用读写,read_feishu_command,是
+云空间,drive file.comments patch,解决/恢复评论,写入,通用读写,write_feishu_command,是
+云空间,drive file.statistics get,获取文件统计信息,读取,通用读写,read_feishu_command,是
+云空间,drive file.view_records list,获取文件访问记录,读取,通用读写,read_feishu_command,是
+云空间,drive files copy,复制文件,写入,通用读写,write_feishu_command,是
+云空间,drive files create_folder,新建文件夹,写入,通用读写,write_feishu_command,是
+云空间,drive files list,获取文件夹中的文件清单,读取,通用读写,read_feishu_command,是
+云空间,drive files patch,修改文件属性,写入,通用读写,write_feishu_command,是
+云空间,drive metas batch_query,获取文件元数据,读取,通用读写,read_feishu_command,是
+云空间,drive permission.members auth,判断用户权限,读取,通用读写,read_feishu_command,是
+云空间,drive permission.members create,增加协作者权限,高风险写入,通用读写,write_feishu_command,是
+云空间,drive permission.members transfer_owner,转移云文档所有者,高风险写入,通用读写,write_feishu_command,是
+云空间,drive permission.public get,获取云文档权限设置,读取,通用读写,read_feishu_command,是
+云空间,drive permission.public patch,更新云文档权限设置,高风险写入,通用读写,write_feishu_command,是
+云空间,drive quota_details get,获取当前用户的容量信息,读取,通用读写,read_feishu_command,是
+云空间,drive user remove_subscription,取消用户云文档事件订阅,写入,通用读写,write_feishu_command,是
+云空间,drive user subscription,订阅用户云文档事件,写入,通用读写,write_feishu_command,是
+云空间,drive user subscription_status,查询用户云文档事件订阅状态,读取,通用读写,read_feishu_command,是
+知识库,wiki +delete-space,删除知识空间,高风险写入,通用读写,write_feishu_command,是
+知识库,wiki +member-add,添加成员,写入,通用读写,write_feishu_command,是
+知识库,wiki +member-list,查看成员,读取,通用读写,read_feishu_command,是
+知识库,wiki +member-remove,移除成员,写入,通用读写,write_feishu_command,是
+知识库,wiki +move,移动节点,写入,通用读写,write_feishu_command,是
+知识库,wiki +move-to-drive,移到云空间,写入,通用读写,write_feishu_command,是
+知识库,wiki +node-copy,复制节点,高风险写入,通用读写,write_feishu_command,是
+知识库,wiki +node-create,创建节点,写入,通用读写,write_feishu_command,是
+知识库,wiki +node-delete,删除节点,高风险写入,通用读写,write_feishu_command,是
+知识库,wiki +node-get,获取节点,读取,通用读写,read_feishu_command,是
+知识库,wiki +node-list,列出节点,读取,通用读写,read_feishu_command,是
+知识库,wiki +space-create,创建知识空间,写入,通用读写,write_feishu_command,是
+知识库,wiki +space-list,列出知识空间,读取,通用读写,read_feishu_command,是
+知识库,wiki members create,添加知识空间成员,高风险写入,通用读写,write_feishu_command,是
+知识库,wiki members delete,删除知识空间成员,高风险写入,通用读写,write_feishu_command,是
+知识库,wiki members list,获取知识空间成员列表,读取,通用读写,read_feishu_command,是
+知识库,wiki nodes copy,创建知识空间节点副本,写入,通用读写,write_feishu_command,是
+知识库,wiki nodes create,创建知识空间节点,写入,通用读写,write_feishu_command,是
+知识库,wiki nodes list,获取知识空间子节点列表,读取,通用读写,read_feishu_command,是
+知识库,wiki spaces create,创建知识空间,高风险写入,通用读写,write_feishu_command,是
+知识库,wiki spaces get,获取知识空间信息,读取,通用读写,read_feishu_command,是
+知识库,wiki spaces get_node,获取知识空间节点信息,读取,通用读写,read_feishu_command,是
+知识库,wiki spaces list,获取知识空间列表,读取,通用读写,read_feishu_command,是
+消息与群聊,im +chat-create,创建群聊,写入,通用读写,write_feishu_command,是
+消息与群聊,im +chat-list,列出会话,读取,通用读写,read_feishu_command,是
+消息与群聊,im +chat-members-list,查看群成员,读取,通用读写,read_feishu_command,是
+消息与群聊,im +chat-messages-list,读取聊天记录,读取,通用读写,read_feishu_command,是
+消息与群聊,im +chat-search,搜索会话,读取,通用读写,read_feishu_command,是
+消息与群聊,im +chat-update,更新群聊,写入,通用读写,write_feishu_command,是
+消息与群聊,im +feed-group-list,列出分组,读取,通用读写,read_feishu_command,是
+消息与群聊,im +feed-group-list-item,列出分组项,读取,通用读写,read_feishu_command,是
+消息与群聊,im +feed-group-query-item,查询分组项,读取,通用读写,read_feishu_command,是
+消息与群聊,im +feed-shortcut-create,创建快捷入口,写入,通用读写,write_feishu_command,是
+消息与群聊,im +feed-shortcut-list,查看快捷入口,读取,通用读写,read_feishu_command,是
+消息与群聊,im +feed-shortcut-remove,移除快捷入口,写入,通用读写,write_feishu_command,是
+消息与群聊,im +flag-cancel,取消标记,写入,通用读写,write_feishu_command,是
+消息与群聊,im +flag-create,添加标记,写入,通用读写,write_feishu_command,是
+消息与群聊,im +flag-list,查看标记,读取,通用读写,read_feishu_command,是
+消息与群聊,im +message-read-users,查询消息已读用户,读取,通用读写,read_feishu_command,是
+消息与群聊,im +messages-edit,编辑消息,写入,通用读写,write_feishu_command,是
+消息与群聊,im +messages-mget,批量读取消息,读取,通用读写,read_feishu_command,是
+消息与群聊,im +messages-read-status,查询消息已读状态,读取,通用读写,read_feishu_command,是
+消息与群聊,im +messages-reply,回复消息,写入,通用读写,write_feishu_command,是
+消息与群聊,im +messages-resources-download,下载消息附件,写入,通用读写,write_feishu_command,是
+消息与群聊,im +messages-search,搜索聊天记录,读取,通用读写,read_feishu_command,是
+消息与群聊,im +messages-send,发送消息,写入,通用读写,write_feishu_command,是
+消息与群聊,im +threads-messages-list,读取话题回复,读取,通用读写,read_feishu_command,是
+消息与群聊,im chat.join_requests handle,批量审批入群申请（approve/reject，仅群主/管理员，,写入,通用读写,write_feishu_command,是
+消息与群聊,im chat.join_requests list,列出群的待审批入群申请（仅群主/管理员，user_access_,读取,通用读写,read_feishu_command,是
+消息与群聊,im chat.managers add_managers,指定群管理员,写入,通用读写,write_feishu_command,是
+消息与群聊,im chat.managers delete_managers,删除群管理员,写入,通用读写,write_feishu_command,是
+消息与群聊,im chat.members bots,获取群内机器人列表,读取,通用读写,read_feishu_command,是
+消息与群聊,im chat.members create,将用户或机器人拉入群聊,写入,通用读写,write_feishu_command,是
+消息与群聊,im chat.members delete,将用户或机器人移出群聊,高风险写入,通用读写,write_feishu_command,是
+消息与群聊,im chat.members get,获取群成员列表,读取,通用读写,read_feishu_command,是
+消息与群聊,im chat.moderation get,获取群成员发言权限,读取,通用读写,read_feishu_command,是
+消息与群聊,im chat.moderation update,更新群发言权限,写入,通用读写,write_feishu_command,是
+消息与群聊,im chat.nickname delete,清空自己的群昵称,写入,通用读写,write_feishu_command,是
+消息与群聊,im chat.nickname get,获取自己的群昵称,读取,通用读写,read_feishu_command,是
+消息与群聊,im chat.nickname update,设置自己的群昵称,写入,通用读写,write_feishu_command,是
+消息与群聊,im chat.user_setting batch_query,批量查询当前用户在群内的个人偏好设置,读取,通用读写,read_feishu_command,是
+消息与群聊,im chat.user_setting batch_update,批量更新当前用户在群内的个人偏好设置,写入,通用读写,write_feishu_command,是
+消息与群聊,im chats create,创建群,写入,通用读写,write_feishu_command,是
+消息与群聊,im chats get,获取群信息,读取,通用读写,read_feishu_command,是
+消息与群聊,im chats link,获取群分享链接,写入,通用读写,write_feishu_command,是
+消息与群聊,im chats update,更新群信息,高风险写入,通用读写,write_feishu_command,是
+消息与群聊,im feed.groups batch_add_item,批量添加分组项,写入,通用读写,write_feishu_command,是
+消息与群聊,im feed.groups batch_query,批量查询分组,读取,通用读写,read_feishu_command,是
+消息与群聊,im feed.groups batch_remove_item,批量移除分组项,写入,通用读写,write_feishu_command,是
+消息与群聊,im feed.groups create,创建分组,写入,通用读写,write_feishu_command,是
+消息与群聊,im feed.groups delete,删除分组,写入,通用读写,write_feishu_command,是
+消息与群聊,im feed.groups update,更新分组,写入,通用读写,write_feishu_command,是
+消息与群聊,im files create,上传文件,写入,通用读写,write_feishu_command,是
+消息与群聊,im files folder,获取消息或消息链接中资源文件夹的子文件列表,读取,通用读写,read_feishu_command,是
+消息与群聊,im images create,上传图片,写入,通用读写,write_feishu_command,是
+消息与群聊,im messages delete,撤回消息,高风险写入,通用读写,write_feishu_command,是
+消息与群聊,im messages forward,转发消息,写入,通用读写,write_feishu_command,是
+消息与群聊,im messages merge_forward,合并转发消息,写入,通用读写,write_feishu_command,是
+消息与群聊,im messages patch,更新消息卡片,写入,通用读写,write_feishu_command,是
+消息与群聊,im messages read_status,批量查询当前用户对消息的已读状态,读取,通用读写,read_feishu_command,是
+消息与群聊,im messages read_users,查询消息已读信息,读取,通用读写,read_feishu_command,是
+消息与群聊,im messages urgent_app,发送应用内加急,写入,通用读写,write_feishu_command,是
+消息与群聊,im messages urgent_phone,发送电话加急,写入,通用读写,write_feishu_command,是
+消息与群聊,im messages urgent_sms,发送短信加急,写入,通用读写,write_feishu_command,是
+消息与群聊,im pins create,Pin 消息,写入,通用读写,write_feishu_command,是
+消息与群聊,im pins delete,移除 Pin 消息,高风险写入,通用读写,write_feishu_command,是
+消息与群聊,im pins list,获取群内 Pin 消息,读取,通用读写,read_feishu_command,是
+消息与群聊,im reactions batch_query,批量获取消息表情,读取,通用读写,read_feishu_command,是
+消息与群聊,im reactions create,添加消息表情回复,写入,通用读写,write_feishu_command,是
+消息与群聊,im reactions delete,删除消息表情回复,写入,通用读写,write_feishu_command,是
+消息与群聊,im reactions list,获取消息表情回复,读取,通用读写,read_feishu_command,是
+消息与群聊,im threads forward,转发话题,写入,通用读写,write_feishu_command,是
+任务,task +assign,分配任务,写入,通用读写,write_feishu_command,是
+任务,task +comment,任务评论,写入,通用读写,write_feishu_command,是
+任务,task +complete,完成任务,写入,通用读写,write_feishu_command,是
+任务,task +create,创建任务,写入,通用读写,write_feishu_command,是
+任务,task +followers,任务关注人,写入,通用读写,write_feishu_command,是
+任务,task +get-my-tasks,我的任务,读取,通用读写,read_feishu_command,是
+任务,task +get-related-tasks,相关任务,读取,通用读写,read_feishu_command,是
+任务,task +reminder,任务提醒,写入,通用读写,write_feishu_command,是
+任务,task +reopen,重新打开任务,写入,通用读写,write_feishu_command,是
+任务,task +search,搜索任务,读取,通用读写,read_feishu_command,是
+任务,task +set-ancestor,设置上级任务,写入,通用读写,write_feishu_command,是
+任务,task +tasklist-create,创建清单,写入,通用读写,write_feishu_command,是
+任务,task +tasklist-members,清单成员,写入,通用读写,write_feishu_command,是
+任务,task +tasklist-search,搜索清单,读取,通用读写,read_feishu_command,是
+任务,task +tasklist-task-add,向清单添加任务,写入,通用读写,write_feishu_command,是
+任务,task +update,更新任务,写入,通用读写,write_feishu_command,是
+任务,task +upload-attachment,上传附件,写入,通用读写,write_feishu_command,是
+任务,task agent register_agent,注册/注销 AI 智能体,高风险写入,通用读写,write_feishu_command,是
+任务,task agent update_agent_profile,更新任务代理的主页内容数据,高风险写入,通用读写,write_feishu_command,是
+任务,task agent_task_step_info append_task_steps,写入任务记录,高风险写入,通用读写,write_feishu_command,是
+任务,task comments create,创建评论,写入,通用读写,write_feishu_command,是
+任务,task comments delete,删除评论,高风险写入,通用读写,write_feishu_command,是
+任务,task comments get,获取评论详情,读取,通用读写,read_feishu_command,是
+任务,task comments list,获取评论列表,读取,通用读写,read_feishu_command,是
+任务,task comments patch,更新评论,写入,通用读写,write_feishu_command,是
+任务,task custom_field_options create,创建自定义字段选项,写入,通用读写,write_feishu_command,是
+任务,task custom_field_options patch,更新自定义字段选项,写入,通用读写,write_feishu_command,是
+任务,task custom_fields add,将自定义字段加入资源,写入,通用读写,write_feishu_command,是
+任务,task custom_fields create,创建自定义字段,写入,通用读写,write_feishu_command,是
+任务,task custom_fields get,获取自定义字段,读取,通用读写,read_feishu_command,是
+任务,task custom_fields list,列取自定义字段,读取,通用读写,read_feishu_command,是
+任务,task custom_fields patch,更新自定义字段,写入,通用读写,write_feishu_command,是
+任务,task custom_fields remove,将自定义字段移出资源,高风险写入,通用读写,write_feishu_command,是
+任务,task members add,添加任务成员,写入,通用读写,write_feishu_command,是
+任务,task members remove,移除任务成员,写入,通用读写,write_feishu_command,是
+任务,task sections create,创建自定义分组,写入,通用读写,write_feishu_command,是
+任务,task sections delete,删除自定义分组,高风险写入,通用读写,write_feishu_command,是
+任务,task sections get,获取自定义分组详情,读取,通用读写,read_feishu_command,是
+任务,task sections list,获取自定义分组列表,读取,通用读写,read_feishu_command,是
+任务,task sections patch,更新自定义分组,写入,通用读写,write_feishu_command,是
+任务,task sections tasks,列取自定义分组中的任务,读取,通用读写,read_feishu_command,是
+任务,task subtasks create,创建子任务,写入,通用读写,write_feishu_command,是
+任务,task subtasks list,获取任务的子任务列表,读取,通用读写,read_feishu_command,是
+任务,task tasklists add_members,添加清单成员,写入,通用读写,write_feishu_command,是
+任务,task tasklists create,创建清单,写入,通用读写,write_feishu_command,是
+任务,task tasklists delete,删除清单,高风险写入,通用读写,write_feishu_command,是
+任务,task tasklists get,获取清单详情,读取,通用读写,read_feishu_command,是
+任务,task tasklists list,获取清单列表,读取,通用读写,read_feishu_command,是
+任务,task tasklists patch,更新清单,写入,通用读写,write_feishu_command,是
+任务,task tasklists remove_members,移除清单成员,写入,通用读写,write_feishu_command,是
+任务,task tasklists tasks,获取清单任务列表,读取,通用读写,read_feishu_command,是
+任务,task tasks create,创建任务,写入,通用读写,write_feishu_command,是
+任务,task tasks delete,删除任务,高风险写入,通用读写,write_feishu_command,是
+任务,task tasks get,获取任务详情,读取,通用读写,read_feishu_command,是
+任务,task tasks list,列取任务列表,读取,通用读写,read_feishu_command,是
+任务,task tasks patch,更新任务,写入,通用读写,write_feishu_command,是
+日历,calendar +agenda,查看日程,读取,通用读写,read_feishu_command,是
+日历,calendar +create,创建日程,写入,通用读写,write_feishu_command,是
+日历,calendar +delete,删除日程,高风险写入,通用读写,write_feishu_command,是
+日历,calendar +freebusy,查忙闲,读取,通用读写,read_feishu_command,是
+日历,calendar +get,查询日程,读取,通用读写,read_feishu_command,是
+日历,calendar +join-event,加入日程,写入,通用读写,write_feishu_command,是
+日历,calendar +list-attendees,查看参与者,读取,通用读写,read_feishu_command,是
+日历,calendar +meeting,会议信息,读取,通用读写,read_feishu_command,是
+日历,calendar +room-find,查找会议室,读取,通用读写,read_feishu_command,是
+日历,calendar +rsvp,回复日程邀请,写入,通用读写,write_feishu_command,是
+日历,calendar +search-event,搜索日程,读取,通用读写,read_feishu_command,是
+日历,calendar +suggestion,推荐会议时间,读取,通用读写,read_feishu_command,是
+日历,calendar +transfer,转移日程,高风险写入,通用读写,write_feishu_command,是
+日历,calendar +update,更新日程,写入,通用读写,write_feishu_command,是
+日历,calendar calendars create,创建共享日历,写入,通用读写,write_feishu_command,是
+日历,calendar calendars delete,删除共享日历,高风险写入,通用读写,write_feishu_command,是
+日历,calendar calendars get,查询日历信息,读取,通用读写,read_feishu_command,是
+日历,calendar calendars list,查询日历列表,读取,通用读写,read_feishu_command,是
+日历,calendar calendars patch,更新日历信息,写入,通用读写,write_feishu_command,是
+日历,calendar calendars primary,查询主日历信息,读取,通用读写,read_feishu_command,是
+日历,calendar calendars search,搜索日历,读取,通用读写,read_feishu_command,是
+日历,calendar event.attendees batch_delete,删除日程参与人,写入,通用读写,write_feishu_command,是
+日历,calendar event.attendees create,添加日程参与人,写入,通用读写,write_feishu_command,是
+日历,calendar event.attendees list,获取日程参与人列表,读取,通用读写,read_feishu_command,是
+日历,calendar events create,创建日程,写入,通用读写,write_feishu_command,是
+日历,calendar events delete,删除日程,写入,通用读写,write_feishu_command,是
+日历,calendar events get,获取日程,读取,通用读写,read_feishu_command,是
+日历,calendar events instance_view,查询日程视图,读取,通用读写,read_feishu_command,是
+日历,calendar events patch,更新日程,写入,通用读写,write_feishu_command,是
+日历,calendar events search_event,搜索日程,读取,通用读写,read_feishu_command,是
+日历,calendar events share_info,获取日程分享信息,读取,通用读写,read_feishu_command,是
+日历,calendar freebusys list,查询主日历日程忙闲信息,读取,通用读写,read_feishu_command,是
+审批,approval approvals get,获取审批定义详情,读取,通用读写,read_feishu_command,是
+审批,approval approvals search,搜索当前用户可发起的审批定义,写入,通用读写,write_feishu_command,是
+审批,approval instances cancel,撤回审批实例,高风险写入,通用读写,write_feishu_command,是
+审批,approval instances cc,抄送审批实例,高风险写入,通用读写,write_feishu_command,是
+审批,approval instances create,创建审批实例,高风险写入,通用读写,write_feishu_command,是
+审批,approval instances get,获取单个审批实例详情,读取,通用读写,read_feishu_command,是
+审批,approval instances initiated,查询用户的已发起列表,读取,通用读写,read_feishu_command,是
+审批,approval tasks add_sign,审批任务加签,高风险写入,通用读写,write_feishu_command,是
+审批,approval tasks approve,同意审批任务,高风险写入,通用读写,write_feishu_command,是
+审批,approval tasks query,查询用户的任务列表,读取,通用读写,read_feishu_command,是
+审批,approval tasks reject,拒绝审批任务,高风险写入,通用读写,write_feishu_command,是
+审批,approval tasks remind,催办审批人,高风险写入,通用读写,write_feishu_command,是
+审批,approval tasks rollback,退回审批任务,高风险写入,通用读写,write_feishu_command,是
+审批,approval tasks transfer,转交审批任务,高风险写入,通用读写,write_feishu_command,是
+邮箱,mail +decline-receipt,拒绝回执,写入,通用读写,write_feishu_command,是
+邮箱,mail +draft-create,创建草稿,写入,通用读写,write_feishu_command,是
+邮箱,mail +draft-edit,编辑草稿,写入,通用读写,write_feishu_command,是
+邮箱,mail +draft-send,发送草稿,高风险写入,通用读写,write_feishu_command,是
+邮箱,mail +forward,转发邮件,写入,通用读写,write_feishu_command,是
+邮箱,mail +lint-html,检查邮件HTML,读取,通用读写,read_feishu_command,是
+邮箱,mail +message,查看邮件,读取,通用读写,read_feishu_command,是
+邮箱,mail +message-modify,修改邮件,写入,通用读写,write_feishu_command,是
+邮箱,mail +message-trash,移至废纸篓,高风险写入,通用读写,write_feishu_command,是
+邮箱,mail +messages,列出邮件,读取,通用读写,read_feishu_command,是
+邮箱,mail +reply,回复邮件,写入,通用读写,write_feishu_command,是
+邮箱,mail +reply-all,回复所有人,写入,通用读写,write_feishu_command,是
+邮箱,mail +rule-create,创建邮件规则,高风险写入,通用读写,write_feishu_command,是
+邮箱,mail +rule-delete,删除邮件规则,高风险写入,通用读写,write_feishu_command,是
+邮箱,mail +rule-disable,停用邮件规则,写入,通用读写,write_feishu_command,是
+邮箱,mail +rule-enable,启用邮件规则,写入,通用读写,write_feishu_command,是
+邮箱,mail +rule-get,查询邮件规则,读取,通用读写,read_feishu_command,是
+邮箱,mail +rule-list,列出邮件规则,读取,通用读写,read_feishu_command,是
+邮箱,mail +rule-reorder,邮件规则排序,写入,通用读写,write_feishu_command,是
+邮箱,mail +rule-update,编辑邮件规则,高风险写入,通用读写,write_feishu_command,是
+邮箱,mail +send,发送邮件,写入,通用读写,write_feishu_command,是
+邮箱,mail +send-receipt,发送回执,高风险写入,通用读写,write_feishu_command,是
+邮箱,mail +share-to-chat,分享到会话,写入,通用读写,write_feishu_command,是
+邮箱,mail +signature,邮件签名,读取,通用读写,read_feishu_command,是
+邮箱,mail +template-create,创建模板,写入,通用读写,write_feishu_command,是
+邮箱,mail +template-update,更新模板,写入,通用读写,write_feishu_command,是
+邮箱,mail +thread,邮件会话,读取,通用读写,read_feishu_command,是
+邮箱,mail +thread-modify,修改邮件会话,写入,通用读写,write_feishu_command,是
+邮箱,mail +thread-trash,移动邮件会话到废纸篓,高风险写入,通用读写,write_feishu_command,是
+邮箱,mail +triage,邮件分拣,读取,通用读写,read_feishu_command,是
+邮箱,mail +watch,监听邮件,读取,限时监听,listen_feishu_events,是
+邮箱,mail multi_entity search,适用于写信联系人搜索,写入,通用读写,write_feishu_command,是
+邮箱,mail user_mailbox.drafts cancel_scheduled_send,取消定时发送,写入,通用读写,write_feishu_command,是
+邮箱,mail user_mailbox.drafts create,创建草稿,写入,通用读写,write_feishu_command,是
+邮箱,mail user_mailbox.drafts delete,删除草稿,高风险写入,通用读写,write_feishu_command,是
+邮箱,mail user_mailbox.drafts get,获取草稿内容,读取,通用读写,read_feishu_command,是
+邮箱,mail user_mailbox.drafts list,列出草稿列表,读取,通用读写,read_feishu_command,是
+邮箱,mail user_mailbox.drafts send,发送草稿,高风险写入,通用读写,write_feishu_command,是
+邮箱,mail user_mailbox.drafts update,更新草稿,写入,通用读写,write_feishu_command,是
+邮箱,mail user_mailbox.event subscribe,订阅事件,写入,通用读写,write_feishu_command,是
+邮箱,mail user_mailbox.event subscription,获取订阅状态,读取,通用读写,read_feishu_command,是
+邮箱,mail user_mailbox.event unsubscribe,取消订阅,写入,通用读写,write_feishu_command,是
+邮箱,mail user_mailbox.folders create,创建邮箱文件夹,写入,通用读写,write_feishu_command,是
+邮箱,mail user_mailbox.folders delete,删除邮箱文件夹,高风险写入,通用读写,write_feishu_command,是
+邮箱,mail user_mailbox.folders get,获取邮箱文件夹信息,读取,通用读写,read_feishu_command,是
+邮箱,mail user_mailbox.folders list,列出邮箱文件夹,读取,通用读写,read_feishu_command,是
+邮箱,mail user_mailbox.folders patch,修改邮箱文件夹,写入,通用读写,write_feishu_command,是
+邮箱,mail user_mailbox.labels create,创建标签,写入,通用读写,write_feishu_command,是
+邮箱,mail user_mailbox.labels delete,删除标签,高风险写入,通用读写,write_feishu_command,是
+邮箱,mail user_mailbox.labels get,获取标签信息,读取,通用读写,read_feishu_command,是
+邮箱,mail user_mailbox.labels list,列出标签,读取,通用读写,read_feishu_command,是
+邮箱,mail user_mailbox.labels patch,更新标签,写入,通用读写,write_feishu_command,是
+邮箱,mail user_mailbox.mail_contacts create,创建邮箱联系人,写入,通用读写,write_feishu_command,是
+邮箱,mail user_mailbox.mail_contacts delete,删除邮箱联系人,高风险写入,通用读写,write_feishu_command,是
+邮箱,mail user_mailbox.mail_contacts list,列出邮箱联系人,读取,通用读写,read_feishu_command,是
+邮箱,mail user_mailbox.mail_contacts patch,修改邮箱联系人信息,写入,通用读写,write_feishu_command,是
+邮箱,mail user_mailbox.message.attachments download_url,获取附件下载链接,读取,通用读写,read_feishu_command,是
+邮箱,mail user_mailbox.messages batch_get,批量获取邮件详情,写入,通用读写,write_feishu_command,是
+邮箱,mail user_mailbox.messages batch_modify,批量修改邮件,写入,通用读写,write_feishu_command,是
+邮箱,mail user_mailbox.messages batch_trash,批量删除邮件,写入,通用读写,write_feishu_command,是
+邮箱,mail user_mailbox.messages get,获取邮件详情,读取,通用读写,read_feishu_command,是
+邮箱,mail user_mailbox.messages list,列出邮件,读取,通用读写,read_feishu_command,是
+邮箱,mail user_mailbox.messages modify,修改邮件,写入,通用读写,write_feishu_command,是
+邮箱,mail user_mailbox.messages send_status,查询邮件发送状态,读取,通用读写,read_feishu_command,是
+邮箱,mail user_mailbox.messages trash,删除邮件,写入,通用读写,write_feishu_command,是
+邮箱,mail user_mailbox.rules create,创建收信规则,写入,通用读写,write_feishu_command,是
+邮箱,mail user_mailbox.rules delete,删除收信规则,高风险写入,通用读写,write_feishu_command,是
+邮箱,mail user_mailbox.rules list,列出收信规则,读取,通用读写,read_feishu_command,是
+邮箱,mail user_mailbox.rules reorder,对收信规则进行排序,写入,通用读写,write_feishu_command,是
+邮箱,mail user_mailbox.rules update,更新收信规则,写入,通用读写,write_feishu_command,是
+邮箱,mail user_mailbox.sent_messages get_recall_detail,查询邮件撤回进度,读取,通用读写,read_feishu_command,是
+邮箱,mail user_mailbox.sent_messages recall,撤回已发送的邮件,写入,通用读写,write_feishu_command,是
+邮箱,mail user_mailbox.settings send_as,列出可发信邮箱,读取,通用读写,read_feishu_command,是
+邮箱,mail user_mailbox.template.attachments download_url,获取模板附件下载链接,读取,通用读写,read_feishu_command,是
+邮箱,mail user_mailbox.templates create,创建个人邮件模板,写入,通用读写,write_feishu_command,是
+邮箱,mail user_mailbox.templates delete,删除指定邮件模板,写入,通用读写,write_feishu_command,是
+邮箱,mail user_mailbox.templates get,获取指定邮件模板详情,读取,通用读写,read_feishu_command,是
+邮箱,mail user_mailbox.templates list,列出指定邮箱下的全部个人邮件模板（不分页,读取,通用读写,read_feishu_command,是
+邮箱,mail user_mailbox.templates update,全量替换指定邮件模板内容,写入,通用读写,write_feishu_command,是
+邮箱,mail user_mailbox.threads batch_modify,批量修改邮件会话,写入,通用读写,write_feishu_command,是
+邮箱,mail user_mailbox.threads batch_trash,批量删除邮件会话,写入,通用读写,write_feishu_command,是
+邮箱,mail user_mailbox.threads get,获取邮件会话详情,读取,通用读写,read_feishu_command,是
+邮箱,mail user_mailbox.threads list,列出邮件会话,读取,通用读写,read_feishu_command,是
+邮箱,mail user_mailbox.threads modify,修改邮件会话,写入,通用读写,write_feishu_command,是
+邮箱,mail user_mailbox.threads trash,删除邮件会话,写入,通用读写,write_feishu_command,是
+邮箱,mail user_mailboxes accessible_mailboxes,列出可访问的邮箱,读取,通用读写,read_feishu_command,是
+邮箱,mail user_mailboxes profile,获取用户邮箱信息,读取,通用读写,read_feishu_command,是
+邮箱,mail user_mailboxes search,搜索邮件,写入,通用读写,write_feishu_command,是
+妙记,minutes +apply-permission,申请权限,写入,通用读写,write_feishu_command,是
+妙记,minutes +detail,查看详情,读取,通用读写,read_feishu_command,是
+妙记,minutes +download,下载内容,读取,通用读写,read_feishu_command,是
+妙记,minutes +search,搜索妙记,读取,通用读写,read_feishu_command,是
+妙记,minutes +speaker-replace,替换说话人,写入,通用读写,write_feishu_command,是
+妙记,minutes +summary,摘要,写入,通用读写,write_feishu_command,是
+妙记,minutes +todo,待办,写入,通用读写,write_feishu_command,是
+妙记,minutes +update,更新内容,写入,通用读写,write_feishu_command,是
+妙记,minutes +upload,上传文件,写入,通用读写,write_feishu_command,是
+妙记,minutes +word-replace,替换文字,写入,通用读写,write_feishu_command,是
+妙记,minutes minutes get,获取妙记信息,读取,通用读写,read_feishu_command,是
+会议纪要,note +detail,纪要详情,读取,通用读写,read_feishu_command,是
+会议纪要,note +transcript,会议转写,读取,通用读写,read_feishu_command,是
+视频会议,vc +detail,会议详情,读取,通用读写,read_feishu_command,是
+视频会议,vc +meeting-countdown,会议倒计时,写入,通用读写,write_feishu_command,是
+视频会议,vc +meeting-end,结束会议,高风险写入,通用读写,write_feishu_command,是
+视频会议,vc +meeting-events,会议事件,读取,通用读写,read_feishu_command,是
+视频会议,vc +meeting-invite,邀请参会,写入,通用读写,write_feishu_command,是
+视频会议,vc +meeting-join,加入会议,写入,通用读写,write_feishu_command,是
+视频会议,vc +meeting-leave,离开会议,写入,通用读写,write_feishu_command,是
+视频会议,vc +meeting-list-active,列出进行中的会议,读取,通用读写,read_feishu_command,是
+视频会议,vc +meeting-message-send,发送会议消息,写入,通用读写,write_feishu_command,是
+视频会议,vc +recording,查看录制,读取,通用读写,read_feishu_command,是
+视频会议,vc +search,搜索会议,读取,通用读写,read_feishu_command,是
+视频会议,vc meeting get,获取会议详情,读取,通用读写,read_feishu_command,是
+通讯录,contact +get-user,查看用户,读取,通用读写,read_feishu_command,是
+通讯录,contact +search-bot,搜索机器人,读取,通用读写,read_feishu_command,是
+通讯录,contact +search-user,搜索用户,读取,通用读写,read_feishu_command,是
+通讯录,contact user_profiles batch_query,批量获取用户个人资料（个人状态、个性签名）,读取,通用读写,read_feishu_command,是
+事件,event consume,监听事件,读取,限时监听,listen_feishu_events,是
+事件,event list,列出事件,读取,参考查询,read_feishu_command,否
+事件,event schema,查看事件结构,读取,参考查询,read_feishu_command,否
+事件,event status,查询监听状态,读取,参考查询,read_feishu_command,否
+事件,event stop,停止事件进程,写入,本机管理,run_feishu_local_operation,否
+幻灯片,slides +add-slide,添加页面,写入,通用读写,write_feishu_command,是
+幻灯片,slides +create,新建演示文稿,写入,通用读写,write_feishu_command,是
+幻灯片,slides +delete-slide,删除页面,写入,通用读写,write_feishu_command,是
+幻灯片,slides +history-list,版本历史,读取,通用读写,read_feishu_command,是
+幻灯片,slides +history-revert,回滚版本,写入,通用读写,write_feishu_command,是
+幻灯片,slides +history-revert-status,查询回滚进度,读取,通用读写,read_feishu_command,是
+幻灯片,slides +media-download,下载幻灯片媒体,读取,通用读写,read_feishu_command,是
+幻灯片,slides +media-upload,上传媒体,写入,通用读写,write_feishu_command,是
+幻灯片,slides +replace-pages,批量替换页面,写入,通用读写,write_feishu_command,是
+幻灯片,slides +replace-slide,替换单页,写入,通用读写,write_feishu_command,是
+幻灯片,slides +screenshot,页面截图,读取,通用读写,read_feishu_command,是
+幻灯片,slides +update-slide,编辑单页,写入,通用读写,write_feishu_command,是
+幻灯片,slides +xml-get,读取XML,读取,通用读写,read_feishu_command,是
+幻灯片,slides xml_presentation.history list,列出 XML 演示文稿历史版本,读取,通用读写,read_feishu_command,是
+幻灯片,slides xml_presentation.history revert,按 history_version_id 发起 XML 演示文稿历史版本回滚任务,写入,通用读写,write_feishu_command,是
+幻灯片,slides xml_presentation.history revert_status,查询 XML 演示文稿历史回滚任务状态,读取,通用读写,read_feishu_command,是
+幻灯片,slides xml_presentation.slide create,在指定 XML 演示文稿下创建页面,写入,通用读写,write_feishu_command,是
+幻灯片,slides xml_presentation.slide delete,在指定 XML 演示文稿下删除页面,写入,通用读写,write_feishu_command,是
+幻灯片,slides xml_presentation.slide get,获取指定 XML 演示文稿的单个页面 XML 内容,读取,通用读写,read_feishu_command,是
+幻灯片,slides xml_presentation.slide replace,对指定 XML 演示文稿页面进行元素级别的局部替换,写入,通用读写,write_feishu_command,是
+幻灯片,slides xml_presentation.slide_image list,获取幻灯片截图,读取,通用读写,read_feishu_command,是
+幻灯片,slides xml_presentation.slide_image render,渲染页面截图为图片,写入,通用读写,write_feishu_command,是
+幻灯片,slides xml_presentations create,以 XML 格式创建演示文稿,写入,通用读写,write_feishu_command,是
+幻灯片,slides xml_presentations get,读取演示文稿全文信息,读取,通用读写,read_feishu_command,是
+Markdown,markdown +create,创建文件,写入,通用读写,write_feishu_command,是
+Markdown,markdown +diff,对比差异,读取,通用读写,read_feishu_command,是
+Markdown,markdown +fetch,读取文件,读取,通用读写,read_feishu_command,是
+Markdown,markdown +overwrite,覆盖文件,写入,通用读写,write_feishu_command,是
+Markdown,markdown +patch,局部修改,写入,通用读写,write_feishu_command,是
+画板,whiteboard +export,导出画板,读取,通用读写,read_feishu_command,是
+画板,whiteboard +update,更新画板,写入,通用读写,write_feishu_command,是
+思维笔记,mindnotes nodes create,创建/更新思维笔记节点,写入,通用读写,write_feishu_command,是
+思维笔记,mindnotes nodes list,获取思维笔记节点列表,读取,通用读写,read_feishu_command,是
+OKR,okr +batch-create,批量创建,写入,通用读写,write_feishu_command,是
+OKR,okr +comment-create,创建评论,写入,通用读写,write_feishu_command,是
+OKR,okr +comment-delete,删除评论,高风险写入,通用读写,write_feishu_command,是
+OKR,okr +comment-detail,查看评论详情,读取,通用读写,read_feishu_command,是
+OKR,okr +comment-get,读取评论,读取,通用读写,read_feishu_command,是
+OKR,okr +comment-list,列出评论,读取,通用读写,read_feishu_command,是
+OKR,okr +comment-patch,修改评论,写入,通用读写,write_feishu_command,是
+OKR,okr +comment-reopen,重新打开评论,写入,通用读写,write_feishu_command,是
+OKR,okr +comment-solve,解决评论,写入,通用读写,write_feishu_command,是
+OKR,okr +create,创建目标,写入,通用读写,write_feishu_command,是
+OKR,okr +cycle-detail,查看周期,读取,通用读写,read_feishu_command,是
+OKR,okr +cycle-list,列出周期,读取,通用读写,read_feishu_command,是
+OKR,okr +drop-draft,丢弃草稿,高风险写入,通用读写,write_feishu_command,是
+OKR,okr +indicator-update,更新指标,写入,通用读写,write_feishu_command,是
+OKR,okr +patch,局部修改,写入,通用读写,write_feishu_command,是
+OKR,okr +progress-create,新增进展,写入,通用读写,write_feishu_command,是
+OKR,okr +progress-delete,删除进展,高风险写入,通用读写,write_feishu_command,是
+OKR,okr +progress-get,查看进展,读取,通用读写,read_feishu_command,是
+OKR,okr +progress-list,列出进展,读取,通用读写,read_feishu_command,是
+OKR,okr +progress-update,修改进展,写入,通用读写,write_feishu_command,是
+OKR,okr +publish-draft,发布草稿,写入,通用读写,write_feishu_command,是
+OKR,okr +reorder,重新排序,写入,通用读写,write_feishu_command,是
+OKR,okr +upload-image,上传图片,写入,通用读写,write_feishu_command,是
+OKR,okr +weight,权重,写入,通用读写,write_feishu_command,是
+OKR,okr alignments delete,删除对齐关系,写入,通用读写,write_feishu_command,是
+OKR,okr alignments get,获取对齐关系,读取,通用读写,read_feishu_command,是
+OKR,okr categories list,批量获取分类,读取,通用读写,read_feishu_command,是
+OKR,okr cycle.objectives create,创建目标,写入,通用读写,write_feishu_command,是
+OKR,okr cycle.objectives list,批量获取用户周期下的目标,读取,通用读写,read_feishu_command,是
+OKR,okr cycles list,批量获取用户周期,读取,通用读写,read_feishu_command,是
+OKR,okr cycles objectives_position,更新用户周期下全部目标的位置,写入,通用读写,write_feishu_command,是
+OKR,okr cycles objectives_weight,更新用户周期下全部目标的权重,写入,通用读写,write_feishu_command,是
+OKR,okr indicators patch,更新指标,写入,通用读写,write_feishu_command,是
+OKR,okr key_result.indicators list,获取关键结果的指标,读取,通用读写,read_feishu_command,是
+OKR,okr key_results delete,删除关键结果,高风险写入,通用读写,write_feishu_command,是
+OKR,okr key_results get,获取关键结果,读取,通用读写,read_feishu_command,是
+OKR,okr key_results patch,更新关键结果,写入,通用读写,write_feishu_command,是
+OKR,okr objective.alignments create,创建对齐关系,写入,通用读写,write_feishu_command,是
+OKR,okr objective.alignments list,批量获取目标下的对齐关系,读取,通用读写,read_feishu_command,是
+OKR,okr objective.indicators list,获取目标的指标,读取,通用读写,read_feishu_command,是
+OKR,okr objective.key_results create,创建关键结果,写入,通用读写,write_feishu_command,是
+OKR,okr objective.key_results list,批量获取目标下的关键结果,读取,通用读写,read_feishu_command,是
+OKR,okr objectives delete,删除目标,高风险写入,通用读写,write_feishu_command,是
+OKR,okr objectives get,获取目标,读取,通用读写,read_feishu_command,是
+OKR,okr objectives key_results_position,更新全部关键结果的位置,写入,通用读写,write_feishu_command,是
+OKR,okr objectives key_results_weight,更新全部关键结果的权重,写入,通用读写,write_feishu_command,是
+OKR,okr objectives patch,更新目标,写入,通用读写,write_feishu_command,是
+考勤,attendance user_tasks query,查询打卡结果,写入,通用读写,write_feishu_command,是
+应用管理,application +slash-command-create,创建斜杠命令,写入,通用读写,write_feishu_command,是
+应用管理,application +slash-command-delete,删除斜杠命令,高风险写入,通用读写,write_feishu_command,是
+应用管理,application +slash-command-list,查看斜杠命令,读取,通用读写,read_feishu_command,是
+应用管理,application +slash-command-update,修改斜杠命令,写入,通用读写,write_feishu_command,是
+应用开发,apps +access-scope-get,查看访问范围,读取,通用读写,read_feishu_command,是
+应用开发,apps +access-scope-set,设置访问范围,写入,通用读写,write_feishu_command,是
+应用开发,apps +analytics-list,分析访问量,读取,通用读写,read_feishu_command,是
+应用开发,apps +automation-create,创建自动化,写入,通用读写,write_feishu_command,是
+应用开发,apps +automation-disable,停用自动化,写入,通用读写,write_feishu_command,是
+应用开发,apps +automation-enable,启用自动化,写入,通用读写,write_feishu_command,是
+应用开发,apps +automation-get,查看自动化,读取,通用读写,read_feishu_command,是
+应用开发,apps +automation-list,列出自动化,读取,通用读写,read_feishu_command,是
+应用开发,apps +automation-update,更新自动化,高风险写入,通用读写,write_feishu_command,是
+应用开发,apps +cache-clear,清空缓存,高风险写入,通用读写,write_feishu_command,是
+应用开发,apps +cache-delete,删除缓存,写入,通用读写,write_feishu_command,是
+应用开发,apps +cache-get,获取缓存,读取,通用读写,read_feishu_command,是
+应用开发,apps +chat,会话消息,写入,通用读写,write_feishu_command,是
+应用开发,apps +create,创建应用,写入,通用读写,write_feishu_command,是
+应用开发,apps +db-audit-disable,关闭数据库审计,写入,通用读写,write_feishu_command,是
+应用开发,apps +db-audit-enable,开启数据库审计,写入,通用读写,write_feishu_command,是
+应用开发,apps +db-audit-list,查看数据库审计,读取,通用读写,read_feishu_command,是
+应用开发,apps +db-audit-status,查询审计状态,读取,通用读写,read_feishu_command,是
+应用开发,apps +db-changelog-list,查看数据库变更,读取,通用读写,read_feishu_command,是
+应用开发,apps +db-data-export,导出数据,读取,通用读写,read_feishu_command,是
+应用开发,apps +db-data-import,导入数据,高风险写入,通用读写,write_feishu_command,是
+应用开发,apps +db-env-create,创建数据库环境,高风险写入,通用读写,write_feishu_command,是
+应用开发,apps +db-env-diff,比较数据库环境,读取,通用读写,read_feishu_command,是
+应用开发,apps +db-env-migrate,数据库迁移,高风险写入,通用读写,write_feishu_command,是
+应用开发,apps +db-execute,执行SQL,高风险写入,通用读写,write_feishu_command,是
+应用开发,apps +db-quota-get,查看数据库配额,读取,通用读写,read_feishu_command,是
+应用开发,apps +db-recovery-apply,应用数据库恢复,高风险写入,通用读写,write_feishu_command,是
+应用开发,apps +db-recovery-diff,比较恢复差异,读取,通用读写,read_feishu_command,是
+应用开发,apps +db-sync-create,创建同步任务,高风险写入,通用读写,write_feishu_command,是
+应用开发,apps +db-sync-delete,删除同步任务,高风险写入,通用读写,write_feishu_command,是
+应用开发,apps +db-sync-disable,禁用同步任务,写入,通用读写,write_feishu_command,是
+应用开发,apps +db-sync-enable,启用同步任务,写入,通用读写,write_feishu_command,是
+应用开发,apps +db-sync-get,查看同步任务,读取,通用读写,read_feishu_command,是
+应用开发,apps +db-sync-list,列出同步任务,读取,通用读写,read_feishu_command,是
+应用开发,apps +db-sync-update,更新同步任务,高风险写入,通用读写,write_feishu_command,是
+应用开发,apps +db-table-get,查看数据表,读取,通用读写,read_feishu_command,是
+应用开发,apps +db-table-list,列出数据表,读取,通用读写,read_feishu_command,是
+应用开发,apps +delete,删除应用,高风险写入,通用读写,write_feishu_command,是
+应用开发,apps +env-delete,删除环境变量,高风险写入,通用读写,write_feishu_command,是
+应用开发,apps +env-list,列出环境变量,读取,通用读写,read_feishu_command,是
+应用开发,apps +env-pull,拉取环境变量,写入,本机终端,open_feishu_terminal,是
+应用开发,apps +env-set,设置环境变量,写入,本机终端,open_feishu_terminal,是
+应用开发,apps +export,导出应用,读取,通用读写,read_feishu_command,是
+应用开发,apps +feature-enable,启用功能,写入,通用读写,write_feishu_command,是
+应用开发,apps +features,查看功能,读取,通用读写,read_feishu_command,是
+应用开发,apps +file-delete,删除文件,高风险写入,通用读写,write_feishu_command,是
+应用开发,apps +file-download,下载文件,读取,通用读写,read_feishu_command,是
+应用开发,apps +file-get,获取文件,读取,通用读写,read_feishu_command,是
+应用开发,apps +file-list,列出文件,读取,通用读写,read_feishu_command,是
+应用开发,apps +file-quota-get,查看文件配额,读取,通用读写,read_feishu_command,是
+应用开发,apps +file-sign,文件签名,读取,通用读写,read_feishu_command,是
+应用开发,apps +file-upload,上传文件,写入,通用读写,write_feishu_command,是
+应用开发,apps +get,查看应用,读取,通用读写,read_feishu_command,是
+应用开发,apps +git-credential-init,初始化Git凭据,写入,本机终端,open_feishu_terminal,是
+应用开发,apps +git-credential-list,列出Git凭据,读取,本机终端,open_feishu_terminal,是
+应用开发,apps +git-credential-remove,移除Git凭据,写入,本机终端,open_feishu_terminal,是
+应用开发,apps +html-publish,发布HTML,写入,通用读写,write_feishu_command,是
+应用开发,apps +init,初始化应用,写入,项目操作,run_feishu_local_operation,是
+应用开发,apps +lark-integration-bind,绑定飞书集成,写入,通用读写,write_feishu_command,是
+应用开发,apps +lark-integration-get,读取飞书集成,读取,通用读写,read_feishu_command,是
+应用开发,apps +lark-integration-list,列出飞书集成,读取,通用读写,read_feishu_command,是
+应用开发,apps +lark-integration-unbind,解绑飞书集成,写入,通用读写,write_feishu_command,是
+应用开发,apps +list,列出应用,读取,通用读写,read_feishu_command,是
+应用开发,apps +log-get,查看日志,读取,通用读写,read_feishu_command,是
+应用开发,apps +log-list,列出日志,读取,通用读写,read_feishu_command,是
+应用开发,apps +member-add,添加成员,高风险写入,通用读写,write_feishu_command,是
+应用开发,apps +member-list,列出成员,读取,通用读写,read_feishu_command,是
+应用开发,apps +member-remove,移除成员,高风险写入,通用读写,write_feishu_command,是
+应用开发,apps +member-settings-get,查看成员设置,读取,通用读写,read_feishu_command,是
+应用开发,apps +member-settings-set,更新成员设置,高风险写入,通用读写,write_feishu_command,是
+应用开发,apps +member-update,更新成员,高风险写入,通用读写,write_feishu_command,是
+应用开发,apps +metric-list,查看指标,读取,通用读写,read_feishu_command,是
+应用开发,apps +openapi-key-create,创建API密钥,写入,本机终端,open_feishu_terminal,是
+应用开发,apps +openapi-key-delete,删除API密钥,高风险写入,通用读写,write_feishu_command,是
+应用开发,apps +openapi-key-disable,停用API密钥,写入,通用读写,write_feishu_command,是
+应用开发,apps +openapi-key-enable,启用API密钥,写入,通用读写,write_feishu_command,是
+应用开发,apps +openapi-key-get,查看密钥详情,读取,通用读写,read_feishu_command,是
+应用开发,apps +openapi-key-list,列出API密钥,读取,通用读写,read_feishu_command,是
+应用开发,apps +openapi-key-reset,重置API密钥,高风险写入,本机终端,open_feishu_terminal,是
+应用开发,apps +openapi-key-update,更新密钥,写入,通用读写,write_feishu_command,是
+应用开发,apps +page-source-get,查看页面源码,读取,通用读写,read_feishu_command,是
+应用开发,apps +page-source-list,列出源码文件,读取,通用读写,read_feishu_command,是
+应用开发,apps +plugin-install,安装插件,写入,项目操作,run_feishu_local_operation,是
+应用开发,apps +plugin-list,列出插件,读取,项目操作,run_feishu_local_operation,是
+应用开发,apps +plugin-uninstall,卸载插件,写入,项目操作,run_feishu_local_operation,是
+应用开发,apps +release-create,创建发布,写入,通用读写,write_feishu_command,是
+应用开发,apps +release-get,查看发布,读取,通用读写,read_feishu_command,是
+应用开发,apps +release-list,列出发布,读取,通用读写,read_feishu_command,是
+应用开发,apps +role-create,创建角色,写入,通用读写,write_feishu_command,是
+应用开发,apps +role-delete,删除角色,高风险写入,通用读写,write_feishu_command,是
+应用开发,apps +role-get,查看角色,读取,通用读写,read_feishu_command,是
+应用开发,apps +role-list,列出角色,读取,通用读写,read_feishu_command,是
+应用开发,apps +role-match-list,列出匹配角色,读取,通用读写,read_feishu_command,是
+应用开发,apps +role-member-add,添加角色成员,写入,通用读写,write_feishu_command,是
+应用开发,apps +role-member-list,列出角色成员,读取,通用读写,read_feishu_command,是
+应用开发,apps +role-member-remove,移除角色成员,高风险写入,通用读写,write_feishu_command,是
+应用开发,apps +role-update,更新角色,写入,通用读写,write_feishu_command,是
+应用开发,apps +session-create,创建会话,写入,通用读写,write_feishu_command,是
+应用开发,apps +session-get,查看会话,读取,通用读写,read_feishu_command,是
+应用开发,apps +session-list,列出会话,读取,通用读写,read_feishu_command,是
+应用开发,apps +session-messages-list,查看会话消息,读取,通用读写,read_feishu_command,是
+应用开发,apps +session-stop,停止会话,写入,通用读写,write_feishu_command,是
+应用开发,apps +trace-get,查看调用链,读取,通用读写,read_feishu_command,是
+应用开发,apps +trace-list,列出调用链,读取,通用读写,read_feishu_command,是
+应用开发,apps +update,更新应用,写入,通用读写,write_feishu_command,是
+应用开发,apps +user-id-convert,转换用户标识,读取,通用读写,read_feishu_command,是
+原始接口,api,调用原始开放接口,写入,开放接口,call_feishu_openapi,是
+授权,auth check,检查权限,读取,状态诊断,read_feishu_command,否
+授权,auth list,列出登录用户,读取,状态诊断,read_feishu_command,否
+授权,auth login,扫码登录,写入,连接与扫码,connect_feishu,否
+授权,auth logout,退出登录,写入,本机管理,run_feishu_local_operation,否
+授权,auth qrcode,授权二维码,本机,连接与扫码,connect_feishu,否
+授权,auth scopes,应用权限,读取,状态诊断,read_feishu_command,否
+授权,auth status,登录状态,读取,状态诊断,read_feishu_command,否
+配置,config bind,绑定工作区,写入,本机终端,open_feishu_terminal,否
+配置,config default-as,默认身份,写入,本机管理,run_feishu_local_operation,否
+配置,config init,初始化应用,写入,连接与扫码,connect_feishu,否
+配置,config keychain-downgrade,钥匙串迁移,写入,本机终端,open_feishu_terminal,否
+配置,config remove,移除配置,写入,本机终端,open_feishu_terminal,否
+配置,config risk-control,账号保护,写入,本机终端,open_feishu_terminal,否
+配置,config set,设置配置,写入,本机终端,open_feishu_terminal,否
+配置,config show,查看配置,读取,状态诊断,read_feishu_command,否
+配置,config strict-mode,身份限制,写入,本机终端,open_feishu_terminal,否
+配置,config tenant-access-token remove,删除租户凭据,写入,本机终端,open_feishu_terminal,否
+配置,config tenant-access-token set,设置租户凭据,写入,本机终端,open_feishu_terminal,否
+诊断,doctor,环境诊断,读取,状态诊断,read_feishu_command,否
+账号配置,profile add,添加账号配置,写入,本机终端,open_feishu_terminal,否
+账号配置,profile list,列出账号配置,读取,状态诊断,read_feishu_command,否
+账号配置,profile remove,移除账号配置,写入,本机管理,run_feishu_local_operation,否
+账号配置,profile rename,重命名账号配置,写入,本机管理,run_feishu_local_operation,否
+账号配置,profile use,切换账号配置,写入,本机管理,run_feishu_local_operation,否
+接口结构,schema,查询接口结构,读取,参考查询,read_feishu_command,否
+技能,skills list,列出官方技能,读取,参考查询,read_feishu_command,否
+技能,skills read,读取官方技能,读取,参考查询,read_feishu_command,否
+更新,update,更新独立命令行工具,高风险写入,本机终端,open_feishu_terminal,否
+当前身份,whoami,当前身份,读取,状态诊断,read_feishu_command,否
