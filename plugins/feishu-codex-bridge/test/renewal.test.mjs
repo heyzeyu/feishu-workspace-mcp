@@ -112,6 +112,23 @@ test("offline status reports expiry without verification or identity details", a
   assert.equal(r.auth.business_scope_count, 2);
   assert(!JSON.stringify(r).includes("private-"));
 });
+test("message diagnostics distinguish personal token scopes from bot availability", async () => {
+  for (const [user, expected] of [
+    [{ available: false }, null],
+    [{ scope: "im:message" }, ["im:message.send_as_user"]],
+    [{ scope: "im:message.send_as_user im:message" }, []],
+  ]) {
+    const m = mock([user]);
+    const r = await bridgeStatus({ profile: "work", verify: true }, m.invoke);
+    assert.deepEqual(r.message_send.user.missing_token_scopes, expected);
+    assert.deepEqual(r.message_send.bot.required_scopes, [
+      "im:message:send_as_bot",
+    ]);
+    assert.equal(r.message_send.bot.recipient_access, "not_checked");
+    assert.equal(r.message_send.delivery_verified, false);
+    assert.equal(m.calls.length, 1);
+  }
+});
 test("plugin and composer resolve the same 512px mark, versions agree", async () => {
   const load = async (path) =>
     JSON.parse(await readFile(new URL("../" + path, import.meta.url), "utf8"));

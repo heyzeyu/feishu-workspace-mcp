@@ -3,13 +3,14 @@ name: lark-sheets
 description: "飞书电子表格：创建和操作电子表格。支持工作表与行列结构（增删/合并/尺寸/隐藏/冻结/分组）、单元格读写（值/公式/样式/批注/单元格图片）、区域复制移动排序填充、查找替换、批量更新，图表、透视表、条件格式、筛选器与筛选视图、下拉列表、迷你图、浮动图片等对象的创建与维护，以及公式校验、历史版本回滚、本地 Excel/CSV 与飞书表格的导入导出。当用户需要创建或编辑表格、统计汇总与可视化、表格美化、公式计算（含 Excel 公式迁移）、金融/财务建模（DCF、三张表、预算、Sensitivity 等）时使用。多维表格（Base/bitable）请改用 lark-base；若用户是想按名称或关键词搜索云空间（云盘/云存储）里的表格文件，请改用 lark-drive 的 drive +search 先定位资源。当用户给出 doubao.com 的 /sheets/ URL/token 时，也应直接使用本 skill，不要因为域名不是飞书而回退到 WebFetch；路由依据是 URL 路径模式和 token，而不是域名。"
 metadata:
   requires:
-    bins: ["lark-cli"]
+    bins: ["node"]
     siblings: ["lark-shared"]
-  cliHelp: "lark-cli sheets --help"
+  cliHelp: "node scripts/setup.mjs cli sheets --help"
 ---
 
-> Codex 使用本插件的 feishu MCP。操作前先通过 discover_feishu_commands 和 describe_feishu_command 核对命令，按返回的工具执行。登录使用 connect_feishu，按所需权限扫码。需要原生 CLI 时，在该插件目录运行 node scripts/setup.mjs cli 代替下文的 lark-cli，可确保版本一致。
-
+> **Codex 插件适配**　普通查询把本文和引用里的 `lark-cli` 换成 `node "<插件根>/scripts/setup.mjs" cli`，插件根是本文件目录的上两级。命令后显式传 `--as user` 或 `--as bot`，多账号固定 `--profile`。已知用法直接执行，不确定时查该命令的 `--help`。不要使用全局 CLI。
+>
+> 登录、写入、发送、审批、下载上传、事件、敏感操作、原始 API 或 `MCP_REQUIRED` 请按[飞书入口](../feishu-codex-bridge/SKILL.md)走 MCP。示例中的写命令和脚本只作参数参考，禁止自行追加 `--yes`、切换身份或重放结果未知的写入。
 
 # sheets
 

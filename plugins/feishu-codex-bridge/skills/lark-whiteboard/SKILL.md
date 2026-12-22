@@ -1,16 +1,17 @@
 ---
 name: lark-whiteboard
-description: >
+description: 〉
   飞书画板：查询和编辑飞书云文档中的画板。支持导出画板为预览图片、导出原始节点结构、使用多种格式更新画板内容。
   当用户需要查看画板内容、导出画板图片、编辑画板时使用此 skill。不负责：飞书云文档内容编辑（lark-doc）、文档内嵌电子表格/Base（lark-sheets / lark-base）。
 metadata:
   requires:
-    bins: ["lark-cli"]
-  cliHelp: "lark-cli whiteboard --help"
+    bins: ["node"]
+  cliHelp: "node scripts/setup.mjs cli whiteboard --help"
 ---
 
-> Codex 使用本插件的 feishu MCP。操作前先通过 discover_feishu_commands 和 describe_feishu_command 核对命令，按返回的工具执行。登录使用 connect_feishu，按所需权限扫码。需要原生 CLI 时，在该插件目录运行 node scripts/setup.mjs cli 代替下文的 lark-cli，可确保版本一致。
-
+> **Codex 插件适配**　普通查询把本文和引用里的 `lark-cli` 换成 `node "<插件根>/scripts/setup.mjs" cli`，插件根是本文件目录的上两级。命令后显式传 `--as user` 或 `--as bot`，多账号固定 `--profile`。已知用法直接执行，不确定时查该命令的 `--help`。不要使用全局 CLI。
+>
+> 登录、写入、发送、审批、下载上传、事件、敏感操作、原始 API 或 `MCP_REQUIRED` 请按[飞书入口](../feishu-codex-bridge/SKILL.md)走 MCP。示例中的写命令和脚本只作参数参考，禁止自行追加 `--yes`、切换身份或重放结果未知的写入。
 
 > [!IMPORTANT]
 > - 运行 `lark-cli --version`，确认可用，无需询问用户。

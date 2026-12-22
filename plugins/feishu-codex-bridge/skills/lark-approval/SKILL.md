@@ -3,13 +3,13 @@ name: lark-approval
 description: "飞书审批：查询和处理审批待办/已办/实例，搜索可发起审批定义、查看定义详情并发起原生审批实例。当用户要处理审批任务、查看审批实例、搜索或发起审批时使用。审批待办不是飞书任务；非审批类待办走 lark-task。不负责创建审批定义；三方审批定义不走原生提单。"
 metadata:
   requires:
-    bins: ["lark-cli"]
-  cliHelp: "lark-cli approval --help"
+    bins: ["node"]
+  cliHelp: "node scripts/setup.mjs cli approval --help"
 ---
 
-> Codex 使用本插件的 feishu MCP。操作前先通过 discover_feishu_commands 和 describe_feishu_command 核对命令，按返回的工具执行。登录使用 connect_feishu，按所需权限扫码。需要原生 CLI 时，在该插件目录运行 node scripts/setup.mjs cli 代替下文的 lark-cli，可确保版本一致。
-
-
+> **Codex 插件适配**　普通查询把本文和引用里的 `lark-cli` 换成 `node "<插件根>/scripts/setup.mjs" cli`，插件根是本文件目录的上两级。命令后显式传 `--as user` 或 `--as bot`，多账号固定 `--profile`。已知用法直接执行，不确定时查该命令的 `--help`。不要使用全局 CLI。
+>
+> 登录、写入、发送、审批、下载上传、事件、敏感操作、原始 API 或 `MCP_REQUIRED` 请按[飞书入口](../feishu-codex-bridge/SKILL.md)走 MCP。示例中的写命令和脚本只作参数参考，禁止自行追加 `--yes`、切换身份或重放结果未知的写入。
 
 **CRITICAL — 开始前 MUST 先用 Read 工具读取 [`../lark-shared/SKILL.md`](../lark-shared/SKILL.md)，其中包含认证、权限处理**
 

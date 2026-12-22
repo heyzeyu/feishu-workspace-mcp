@@ -3,12 +3,13 @@ name: lark-base
 description: "飞书多维表格（Base）操作：建表、字段、记录、视图、统计、公式/lookup、表单、仪表盘、应用模式（BaseApp/AppMode 页面与组件）、Workspace 目录、workflow、角色权限、模板中心（多维表格模板分类/列表/搜索）；遇到 Base/多维表格/bitable、BaseApp/AppMode、/base/ 或 /app/ 链接时使用。BaseApp 不走 lark-apps；文件导入/导出转 lark-drive，认证/授权转 lark-shared。"
 metadata:
   requires:
-    bins: ["lark-cli"]
-  cliHelp: "lark-cli base --help"
+    bins: ["node"]
+  cliHelp: "node scripts/setup.mjs cli base --help"
 ---
 
-> Codex 使用本插件的 feishu MCP。操作前先通过 discover_feishu_commands 和 describe_feishu_command 核对命令，按返回的工具执行。登录使用 connect_feishu，按所需权限扫码。需要原生 CLI 时，在该插件目录运行 node scripts/setup.mjs cli 代替下文的 lark-cli，可确保版本一致。
-
+> **Codex 插件适配**　普通查询把本文和引用里的 `lark-cli` 换成 `node "<插件根>/scripts/setup.mjs" cli`，插件根是本文件目录的上两级。命令后显式传 `--as user` 或 `--as bot`，多账号固定 `--profile`。已知用法直接执行，不确定时查该命令的 `--help`。不要使用全局 CLI。
+>
+> 登录、写入、发送、审批、下载上传、事件、敏感操作、原始 API 或 `MCP_REQUIRED` 请按[飞书入口](../feishu-codex-bridge/SKILL.md)走 MCP。示例中的写命令和脚本只作参数参考，禁止自行追加 `--yes`、切换身份或重放结果未知的写入。
 
 # Base
 

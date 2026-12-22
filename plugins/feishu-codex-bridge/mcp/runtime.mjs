@@ -132,6 +132,32 @@ export function env() {
     if (/^FEISHU_BRIDGE_SECRET_/.test(k)) delete out[k];
   return out;
 }
+// lark-cli auth check exits 1 with the predicate result on stdout. Only
+// accept an exact partition of the requested scopes, never CLI suggestions.
+function scopeCheckError(stdout, requested) {
+  const r = parse(stdout);
+  if (r?.ok !== false || !Array.isArray(r.missing) || !r.missing.length) return;
+  const granted = r.granted ?? [];
+  if (!Array.isArray(granted)) return;
+  const reported = new Set([...granted, ...r.missing]);
+  if (
+    reported.size !== granted.length + r.missing.length ||
+    reported.size !== requested.length ||
+    !requested.every((scope) => reported.has(scope))
+  )
+    return;
+  if (["not_logged_in", "no_token"].includes(r.error) && !granted.length)
+    return new Problem("AUTH_REQUIRED", "No personal login for this profile.", {
+      identity: "user",
+      subtype: r.error,
+    });
+  if (r.error !== undefined || !Object.hasOwn(r, "granted")) return;
+  return new Problem(
+    "MISSING_SCOPES",
+    "Personal token lacks scopes. Check auth scopes for this profile before requesting user consent.",
+    { identity: "user", granted_scopes: granted, missing_scopes: r.missing },
+  );
+}
 export function runProcess(
   exe,
   args,
@@ -144,6 +170,7 @@ export function runProcess(
     streamMs,
     onStderr,
     hide = false,
+    scopeCheck,
   } = {},
 ) {
   return new Promise((resolve, reject) => {
@@ -224,12 +251,27 @@ export function runProcess(
         err = Buffer.concat(stderr).toString().trim();
       if (exit === 0 || (soft && sig === "SIGTERM"))
         return resolve({ stdout: out, stderr: err, limited: soft });
-      const detail =
-        [err, out]
-          .map((t) => parse(t.slice(Math.max(0, t.indexOf("{")))))
-          .find((t) => isObject(t) && t.error)?.error || {};
+      if (scopeCheck && exit === 1 && !hide && !err) {
+        const denied = scopeCheckError(out, scopeCheck);
+        if (denied) return reject(denied);
+      }
+      const envelope = [err, out]
+        .map((t) => parse(t.slice(Math.max(0, t.indexOf("{")))))
+        .find((t) => isObject(t?.error));
+      const detail = envelope?.error ?? {};
+      // Typed failures arrive on stderr. Stdout may carry partial results,
+      // so never treat its contents as proof of a rejected mutation.
+      const apiCode =
+        !hide &&
+        !out &&
+        envelope?.ok === false &&
+        !Object.hasOwn(envelope, "data") &&
+        Number.isSafeInteger(detail.code)
+          ? detail.code
+          : undefined;
       const info = {
         exit,
+        api_code: apiCode,
         subtype: detail.subtype,
         kind: detail.type,
         missing_scopes: detail.missing_scopes,

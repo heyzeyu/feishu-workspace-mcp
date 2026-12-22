@@ -11,7 +11,7 @@ This skill maps to the shortcut: `lark-cli im +threads-messages-list` (internall
 ## Commands
 
 ```bash
-# Get thread replies (ascending by time by default, table output)
+# Get thread replies (ascending by time by default, JSON output)
 lark-cli im +threads-messages-list --thread omt_xxx
 
 # Reverse chronological order (latest first)

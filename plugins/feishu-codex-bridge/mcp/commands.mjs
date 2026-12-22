@@ -67,7 +67,7 @@ export function needsConfirmation(c, params) {
         params.members !== undefined))
   );
 }
-function guardValue(value, depth = 0) {
+export function guardValue(value, depth = 0) {
   check(depth < 48, "Input nesting exceeds 48 levels");
   if (Array.isArray(value))
     return value.forEach((v) => guardValue(v, depth + 1));
@@ -227,7 +227,8 @@ export function compile(tool, a) {
     ...(stream ? checkedEvent(c, a, params) : []),
     "--as=" + a.identity,
   ];
-  if ("format" in c.flags) argv.push("--format=json");
+  // Native concise IM output is Markdown and rejects an explicit format.
+  if ("format" in c.flags && params.concise !== true) argv.push("--format=json");
   check(
     a.stdin === undefined ||
       (typeof a.stdin === "string" &&
@@ -422,11 +423,21 @@ function messagePageHint(command, page, previousToken) {
 }
 export async function execute(tool, a, invoke) {
   const { c, argv, dry, confirm, stream, raw } = compile(tool, a);
+  const sending = c.name === "im +messages-send";
   const head = {
     command: c.name,
     identity: a.identity,
     risk: c.risk,
     confirmation_required: confirm,
+    ...(sending && dry
+      ? {
+          recipient_access: "not_checked",
+          preview_hint:
+            a.identity === "bot" && a.parameters?.["user-id"]
+              ? "A preview cannot verify that the recipient is in the published app's availability scope."
+              : "A preview does not verify chat membership or delivery.",
+        }
+      : {}),
   };
   if (dry && !a.native_preview)
     return {
@@ -452,6 +463,14 @@ export async function execute(tool, a, invoke) {
         streamMs: !dry && c.name === "mail +watch" ? ms : null,
       });
       const data = resultOf(out, stream);
+      if (sending && !dry)
+        check(
+          data?.ok === true &&
+            typeof data.data?.message_id === "string" &&
+            data.data.message_id.trim().length > 0,
+          "No verifiable message receipt.",
+          "MISSING_MESSAGE_RECEIPT",
+        );
       if (dry && isObject(data?.data) && data.dry_run) delete data.data.context;
       if (dry)
         check(
@@ -466,7 +485,8 @@ export async function execute(tool, a, invoke) {
         ...(stream
           ? { window_seconds: a.seconds ?? 15, limited: !!out.limited }
           : {}),
-        ...(!dry && messagePageHint(c.name, data?.data, a.parameters?.["page-token"])),
+        ...(!dry &&
+          messagePageHint(c.name, data?.data, a.parameters?.["page-token"])),
         result: redact(data),
         ...(mutating
           ? {
@@ -476,6 +496,22 @@ export async function execute(tool, a, invoke) {
       };
     });
   } catch (e) {
+    // This code rules out message delivery, not earlier media uploads.
+    // Never infer a rejection from free text, a timeout or a partial result.
+    if (
+      sending &&
+      mutating &&
+      started &&
+      a.identity === "bot" &&
+      e.code === "CLI_ERROR" &&
+      e.info?.kind === "api" &&
+      e.info.api_code === 230013
+    )
+      throw new Problem(
+        "BOT_RECIPIENT_UNAVAILABLE",
+        "Feishu rejected the message. Check the published app's availability scope, exclusions and recipient status. Personal login cannot change bot access. Do not resend automatically.",
+        { identity: "bot", api_code: e.info.api_code, delivery: "rejected" },
+      );
     if (
       mutating &&
       started &&

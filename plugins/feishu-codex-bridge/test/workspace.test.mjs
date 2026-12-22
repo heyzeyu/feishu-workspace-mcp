@@ -256,6 +256,210 @@ test("read back every mutation, do not replay unknowns", async () => {
     (e) => e.code === "CONFIRMATION_REQUIRED",
   );
 });
+// Exercise the CLI's two error channels without touching Feishu or a login.
+const fakeExit = (exit, stdout = "", stderr = "", options) =>
+  runProcess(
+    process.execPath,
+    [
+      "-e",
+      "process.stdout.write(process.argv[1]); process.stderr.write(process.argv[2]); process.exitCode = Number(process.argv[3])",
+      stdout,
+      stderr,
+      String(exit),
+    ],
+    options,
+  );
+const botSend = {
+  ...chat,
+  identity: "bot",
+  confirmed: true,
+  parameters: { "user-id": "ou_sample", text: "hi" },
+};
+const botDenial = {
+  ok: false,
+  identity: "bot",
+  error: {
+    type: "api",
+    subtype: "unknown",
+    code: 230013,
+    message: "Bot has NO availability to this user.",
+    hint: "omit-this-hint",
+  },
+};
+test("bot availability rejection survives the CLI and MCP without a retry", async () => {
+  let calls = 0;
+  const r = await callTool(write, botSend, {
+    run: async (argv) => {
+      calls++;
+      assert(argv.includes("--as=bot"));
+      return fakeExit(
+        1,
+        "",
+        "[identity: bot]\n" + JSON.stringify(botDenial, null, 2),
+      );
+    },
+  });
+  assert(r.isError);
+  const { error } = JSON.parse(r.content[0].text);
+  assert.equal(error.code, "BOT_RECIPIENT_UNAVAILABLE");
+  assert.equal(error.api_code, 230013);
+  assert.equal(error.delivery, "rejected");
+  assert.match(error.message, /availability scope/);
+  assert.doesNotMatch(r.content[0].text, /omit-this-hint|ou_sample/);
+  assert.equal(calls, 1);
+});
+test("only a definitive single bot send rejection changes the outcome", async () => {
+  const err = JSON.stringify(botDenial);
+  for (const [args, stdout, stderr] of [
+    [{ ...chat, confirmed: true }, "", err],
+    [cells, "", err],
+    [botSend, "", "timeout 230013"],
+    [botSend, "", err.replace("230013", "99991400")],
+    [botSend, "", err.replace('"api"', '"network"')],
+    [botSend, err, ""],
+    [botSend, '{"ok":false,"data":{"partial":true}}', err],
+    [botSend, "", JSON.stringify({ ...botDenial, data: { partial: true } })],
+  ]) {
+    let calls = 0;
+    await assert.rejects(
+      execute(write, args, () => {
+        calls++;
+        return fakeExit(1, stdout, stderr);
+      }),
+      (e) => e.code === "MUTATION_OUTCOME_UNKNOWN",
+    );
+    assert.equal(calls, 1);
+  }
+});
+test("send previews never imply access and a send requires a message receipt", async () => {
+  const args = { ...botSend, dry_run: true };
+  const local = await execute(write, args, noop);
+  const native = await execute(
+    write,
+    { ...args, native_preview: true },
+    async () => result({ dry_run: true }),
+  );
+  for (const p of [local, native]) {
+    assert.equal(p.submitted, false);
+    assert.equal(p.recipient_access, "not_checked");
+    assert.match(p.preview_hint, /availability/);
+  }
+  for (const response of [
+    "",
+    { ok: true },
+    { ok: true, data: { message_id: " " } },
+  ])
+    await assert.rejects(
+      execute(write, botSend, async () => result(response)),
+      (e) =>
+        e.code === "MUTATION_OUTCOME_UNKNOWN" &&
+        e.info.cause.code === "MISSING_MESSAGE_RECEIPT",
+    );
+  const receipt = await execute(write, botSend, async () =>
+    result({ ok: true, data: { message_id: "om_sample" } }),
+  );
+  assert.equal(receipt.mutation.verification, "read_back_required");
+});
+test("auth check returns the exact granted / missing split for the chosen profile", async () => {
+  const args = {
+    command: "auth check",
+    profile: "work",
+    parameters: { scope: "im:message, im:message.send_as_user im:message" },
+  };
+  const r = await callTool(read, args, {
+    run: async (argv, options) => {
+      assert.deepEqual(argv, [
+        "--profile=work",
+        "auth",
+        "check",
+        "--json",
+        "--scope=im:message im:message.send_as_user",
+      ]);
+      return fakeExit(
+        1,
+        JSON.stringify({
+          ok: false,
+          granted: ["im:message"],
+          missing: ["im:message.send_as_user"],
+          suggestion: "omit-this-hint",
+        }),
+        "",
+        options,
+      );
+    },
+  });
+  assert(r.isError);
+  const { error } = JSON.parse(r.content[0].text);
+  assert.equal(error.code, "MISSING_SCOPES");
+  assert.deepEqual(error.granted_scopes, ["im:message"]);
+  assert.deepEqual(error.missing_scopes, ["im:message.send_as_user"]);
+  assert.doesNotMatch(r.content[0].text, /omit-this-hint/);
+  const wrong = await callTool(
+    read,
+    { ...args, identity: "bot" },
+    { run: noop },
+  );
+  assert.equal(
+    JSON.parse(wrong.content[0].text).error.code,
+    "INVALID_ARGUMENT",
+  );
+});
+test("app scope comparison uses only an explicit user inventory and preserves the CLI result", async () => {
+  for (const [inventory, expected] of [
+    [
+      { tokenType: "user", userScopes: ["im:message"] },
+      ["im:message.send_as_user"],
+    ],
+    [
+      {
+        tokenType: "user",
+        userScopes: ["im:message", "im:message.send_as_user"],
+      },
+      [],
+    ],
+    [{ scopes: ["im:message:send_as_bot"] }, undefined],
+  ]) {
+    const r = await callTool(
+      read,
+      { command: "auth scopes", profile: "work" },
+      {
+        run: async (argv) => {
+          assert.deepEqual(argv, [
+            "--profile=work",
+            "auth",
+            "scopes",
+            "--json",
+          ]);
+          return result(inventory);
+        },
+      },
+    );
+    const data = JSON.parse(r.content[0].text);
+    assert.deepEqual(data.result, inventory);
+    assert.deepEqual(data.message_send?.user.missing_app_scopes, expected);
+  }
+});
+test("scope predicate distinguishes absent login, all missing and opaque failures", async () => {
+  const opts = { scopeCheck: ["im:message"] };
+  const body = { ok: false, missing: ["im:message"] };
+  for (const [extra, code] of [
+    [{ granted: null }, "MISSING_SCOPES"],
+    [{ error: "not_logged_in" }, "AUTH_REQUIRED"],
+    [{ error: "no_token" }, "AUTH_REQUIRED"],
+    [{ granted: [], missing: ["unrequested:scope"] }, "CLI_ERROR"],
+    [{ granted: ["im:message"] }, "CLI_ERROR"],
+    [{}, "CLI_ERROR"],
+  ]) {
+    await assert.rejects(
+      fakeExit(1, JSON.stringify({ ...body, ...extra }), "", opts),
+      (e) => e.code === code,
+    );
+  }
+  await assert.rejects(
+    fakeExit(1, JSON.stringify({ ...body, granted: [] })),
+    (e) => e.code === "CLI_ERROR",
+  );
+});
 test("raw OpenAPI requests stay on business paths with bounded pages", async () => {
   const a = {
     method: "GET",

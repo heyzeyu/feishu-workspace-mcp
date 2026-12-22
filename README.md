@@ -4,9 +4,18 @@
 
 在 Codex 中使用飞书文档、电子表格、多维表格、消息、日历、任务和审批。插件基于[飞书官方 CLI 1.0.101](https://github.com/larksuite/cli/releases/tag/v1.0.101)，由第三方维护。
 
-**版本 0.2.2** · 18 个 MCP 工具 · 23 个业务域 · 834 条公开命令
+**版本 0.3.0** · 18 个 MCP 工具 · 23 个业务域 · 834 条公开命令
 
 [命令清单 CSV](CLI-COVERAGE.csv) · [离线检索页面](CLI-COVERAGE.html) · [验证记录](VALIDATION.md) · [插件文档](plugins/feishu-codex-bridge/README.md)
+
+## 0.3.0 变更
+
+插件内的 25 个飞书官方技能改用固定的 lark-cli。已知的普通查询可以直接执行，只有不清楚参数或命令时才需查帮助或目录。保留 18 个 MCP 工具，用于连接、文件、写入、事件、开放平台和兼容读取。修复聊天和话题的 `--concise` 与自动 JSON 格式冲突。
+
+## 0.2.3 更新
+
+- 个人发送权限分开显示应用和个人授权缺口。修复 `auth check` 缺权限时只显示通用错误的问题。
+- 机器人收到飞书错误码 `230013` 时明确提示接收人不可用。预览说明无法确认可达性，缺失消息回执时保留结果未知状态，防止重发。
 
 ## 0.2.2 更新
 
@@ -45,7 +54,7 @@ codex plugin add feishu-codex-bridge@feishu-local
 - “按记录 ID 找到多维表格中的对应行，先预览更新范围，不覆盖已有值。”
 - “查看今天的日程和待处理任务，整理成一份清单。”
 
-## 可用范围
+## MCP 兼容范围
 
 本版逐项核对 834 条公开命令。其中 23 个业务域共 804 条，包括 543 条快捷命令、256 条 API 命令、5 条事件命令。另外 30 条为工具和管理命令。隐藏命令、父分组及别名不重复计数。电子表格 98 条，多维表格 117 条。命令数不代表独立功能数或实测权限。
 
@@ -71,7 +80,7 @@ node --test
 node scripts/verify.mjs
 python3 -B -m unittest discover -s test -p '*_test.py'
 cd ../..
-python3 plugins/feishu-codex-bridge/scripts/package-release.py --output ../feishu-workspace-mcp-0.2.2.zip
+python3 plugins/feishu-codex-bridge/scripts/package-release.py --output ../feishu-workspace-mcp-0.3.0.zip
 ```
 
 安装固定版本 CLI 后，可在插件目录运行 `node scripts/verify.mjs --native` 逐条检查官方帮助。查看[分发检查说明](RELEASE-REVIEW.md)和[命令目录生成方法](plugins/feishu-codex-bridge/UPSTREAM.md)。

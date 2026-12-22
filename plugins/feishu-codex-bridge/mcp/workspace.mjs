@@ -172,7 +172,7 @@ export const tools = [
   ),
   tool(
     "read_feishu_command",
-    "Run an authorized read or diagnostic. Discover then describe first. Pass identity for business commands. Use positionals for reference lookups only. File downloads use a new local output folder.",
+    "Fallback read, file operation or diagnostic. For routine queries prefer the plugin CLI. Describe only unfamiliar flags. Pass identity for business commands. Use positionals for reference lookups only. File downloads use a new local output folder.",
     {
       ...business,
       positionals: strings("For schema, skills list/read or event schema."),
@@ -273,6 +273,10 @@ async function profiles(invoke) {
     })),
   };
 }
+const sendScopes = byName("im +messages-send").scopes;
+const missingUserSendScopes = (grants) =>
+  sendScopes.user.filter((scope) => !grants.includes(scope));
+
 async function diagnostic(a, invoke) {
   only(a, ["command", "parameters", "profile", "positionals", "identity"]);
   const c = byName(a.command),
@@ -348,19 +352,42 @@ async function diagnostic(a, invoke) {
   else check(!pos.length, "No positionals");
   const argv = [...profileArgs(a.profile), ...a.command.split(" "), ...pos];
   if (c.flags.json) argv.push("--json");
-  if (c.name === "auth check")
+  let scopeCheck;
+  if (c.name === "auth check") {
     check(
-      typeof p.scope === "string" && /^[\w:., -]+$/.test(p.scope),
-      "Provide scope",
+      a.identity === undefined || a.identity === "user",
+      "auth check inspects the personal token only.",
     );
+    check(
+      typeof p.scope === "string" &&
+        /^[\w:., -]+$/.test(p.scope) &&
+        /\w/.test(p.scope),
+      "Provide personal scopes",
+    );
+    scopeCheck = [...new Set(p.scope.split(/[, ]+/).filter(Boolean))];
+  }
   for (const [k, v] of Object.entries(p)) {
     check(
       typeof v === (c.flags[k].kind === "bool" ? "boolean" : "string"),
       "Unexpected parameter type",
     );
-    argv.push("--" + k + "=" + v);
+    const value = k === "scope" && scopeCheck ? scopeCheck.join(" ") : v;
+    argv.push("--" + k + "=" + value);
   }
-  const result = parse((await invoke(argv)).stdout);
+  const options = scopeCheck ? { scopeCheck } : undefined;
+  const result = parse((await invoke(argv, options)).stdout);
+  if (
+    c.name === "auth scopes" &&
+    result?.tokenType === "user" &&
+    Array.isArray(result.userScopes)
+  )
+    return {
+      command: a.command,
+      result: redact(result),
+      message_send: {
+        user: { missing_app_scopes: missingUserSendScopes(result.userScopes) },
+      },
+    };
   if (c.name === "config show")
     return {
       brand: result.brand,
@@ -389,7 +416,7 @@ export async function bridgeStatus(a, invoke) {
   const r = {
     bridge: {
       name: "feishu-codex-bridge",
-      version: "0.2.2",
+      version: "0.3.0",
       mode: "workspace",
       commands: catalog.commands.length,
     },
@@ -409,6 +436,16 @@ export async function bridgeStatus(a, invoke) {
       granted_count: s.grants.length,
     };
     delete r.auth.grants;
+    r.message_send = {
+      user: {
+        required_scopes: sendScopes.user,
+        missing_token_scopes: s.user.available
+          ? missingUserSendScopes(s.grants)
+          : null,
+      },
+      bot: { required_scopes: sendScopes.bot, recipient_access: "not_checked" },
+      delivery_verified: false,
+    };
     if (s.user.available) return r;
   } catch (e) {
     r.error = failure(e);
