@@ -258,7 +258,7 @@ test("reports pinned CLI and parsed local auth status", async () => {
       run: async (argv) => {
         calls.push(argv);
         if (argv[0] === "--version") {
-          return { stdout: "lark-cli version 1.0.101", stderr: "" };
+          return { stdout: "lark-cli version 1.0.102", stderr: "" };
         }
         return {
           stdout: JSON.stringify({
@@ -301,7 +301,7 @@ test("serves newline-delimited JSON-RPC over stdio with a fake CLI", async (t) =
   const fakeCli = path.join(tempDir, "fake-lark-cli.mjs");
   await writeFile(
     fakeCli,
-    `#!/usr/bin/env node\nconsole.log(process.argv[2]==="--version"?"lark-cli version 1.0.101":JSON.stringify({ok:true, argv:process.argv.slice(2)}));\n`,
+    `#!/usr/bin/env node\nconsole.log(process.argv[2]==="--version"?"lark-cli version 1.0.102":JSON.stringify({ok:true, argv:process.argv.slice(2)}));\n`,
     "utf8",
   );
   await chmod(fakeCli, 0o755);

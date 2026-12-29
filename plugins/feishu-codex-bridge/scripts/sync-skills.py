@@ -19,7 +19,7 @@ def adapt(text):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("source", type=Path, help="Official skills directory at version 1.0.101")
+    parser.add_argument("source", type=Path, help="Official skills directory at version 1.0.102")
     src = parser.parse_args().source.resolve(strict=True)
     if len(list(src.glob("lark-*/SKILL.md"))) != 25:
         raise SystemExit("Check the pinned release and review the skill list.")

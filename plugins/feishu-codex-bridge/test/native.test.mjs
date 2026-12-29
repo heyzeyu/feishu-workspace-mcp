@@ -63,7 +63,7 @@ test("one-shot launcher works outside plugin cwd, keeps shell characters literal
   const root = await mkdtemp(join(tmpdir(), "feishu-read-test-"));
   t.after(() => rm(root, { recursive: true, force: true }));
   const file = join(root, "cli.mjs");
-  await writeFile(file, '#!/usr/bin/env node\nconsole.log(process.argv[2]==="--version" ? "lark-cli version 1.0.101" : JSON.stringify({ok:true,argv:process.argv.slice(2),password:"private",leak:!!process.env.FEISHU_BRIDGE_SECRET_MEETING_PASSWORD}));', { mode: 0o700 });
+  await writeFile(file, '#!/usr/bin/env node\nconsole.log(process.argv[2]==="--version" ? "lark-cli version 1.0.102" : JSON.stringify({ok:true,argv:process.argv.slice(2),password:"private",leak:!!process.env.FEISHU_BRIDGE_SECRET_MEETING_PASSWORD}));', { mode: 0o700 });
   const args = [setup, "cli", "im", "+messages-search", "--as", "user", "--query", "A | B & C"];
   const out = JSON.parse(execFileSync(process.execPath, args, { cwd: root, env: { PATH: process.env.PATH, LARK_CLI_PATH: file, FEISHU_BRIDGE_SECRET_MEETING_PASSWORD: "fixture" } }));
   assert.deepEqual(out.argv, ["im", "+messages-search", "--as=user", "--query=A | B & C"]);

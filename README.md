@@ -2,11 +2,15 @@
 
 <img src="plugins/feishu-codex-bridge/assets/feishu.png" width="80" height="80" alt="飞书" />
 
-在 Codex 中使用飞书文档、电子表格、多维表格、消息、日历、任务和审批。插件基于[飞书官方 CLI 1.0.101](https://github.com/larksuite/cli/releases/tag/v1.0.101)，由第三方维护。
+在 Codex 中使用飞书文档、电子表格、多维表格、消息、日历、任务和审批。插件基于[飞书官方 CLI 1.0.102](https://github.com/larksuite/cli/releases/tag/v1.0.102)，由第三方维护。
 
-**版本 0.3.0** · 18 个 MCP 工具 · 23 个业务域 · 834 条公开命令
+**版本 0.3.1** · 18 个 MCP 工具 · 23 个业务域 · 834 条公开命令
 
 [命令清单 CSV](CLI-COVERAGE.csv) · [离线检索页面](CLI-COVERAGE.html) · [验证记录](VALIDATION.md) · [插件文档](plugins/feishu-codex-bridge/README.md)
+
+## 0.3.1 变更
+
+升级至官方 lark-cli 1.0.102，同步 25 个官方技能与命令目录。聊天消息搜索采用新版统一分页，连接与业务工具沿用已有入口。
 
 ## 0.3.0 变更
 
@@ -80,7 +84,7 @@ node --test
 node scripts/verify.mjs
 python3 -B -m unittest discover -s test -p '*_test.py'
 cd ../..
-python3 plugins/feishu-codex-bridge/scripts/package-release.py --output ../feishu-workspace-mcp-0.3.0.zip
+python3 plugins/feishu-codex-bridge/scripts/package-release.py --output ../feishu-workspace-mcp-0.3.1.zip
 ```
 
 安装固定版本 CLI 后，可在插件目录运行 `node scripts/verify.mjs --native` 逐条检查官方帮助。查看[分发检查说明](RELEASE-REVIEW.md)和[命令目录生成方法](plugins/feishu-codex-bridge/UPSTREAM.md)。

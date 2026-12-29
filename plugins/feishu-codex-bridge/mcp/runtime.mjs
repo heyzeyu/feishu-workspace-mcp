@@ -11,35 +11,35 @@ import {
 } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-export const VERSION = "1.0.101";
+export const VERSION = "1.0.102";
 const assets = {
   "darwin-x64": [
-    "lark-cli-1.0.101-darwin-amd64.tar.gz",
-    "c87827a0fc615465d40a891b21cc1699da882bd567691b1a757fe2cbb4865c2b",
+    "lark-cli-1.0.102-darwin-amd64.tar.gz",
+    "440860ca07e4fecbe0e236b5b02dd3348156dd8294bf87c8b0b85fbc31fe1382",
   ],
   "darwin-arm64": [
-    "lark-cli-1.0.101-darwin-arm64.tar.gz",
-    "c59d07d9de7e3179c29129c2d5334abc6820b2ae656d99f60b0a653c835e58d8",
+    "lark-cli-1.0.102-darwin-arm64.tar.gz",
+    "617b9463383cf9b66ec45f5c9b14c4b5a159481083b7e081cc9e38ce2e5e61e9",
   ],
   "linux-x64": [
-    "lark-cli-1.0.101-linux-amd64.tar.gz",
-    "39bdfb5e290bd81061117b66d994f2cdf160a23139ee7bb2e01301c4e3253334",
+    "lark-cli-1.0.102-linux-amd64.tar.gz",
+    "4cc1d7b6b9c24421ee6a4e16341928640e3d007251b55437c0070e4d53b3d28a",
   ],
   "linux-arm64": [
-    "lark-cli-1.0.101-linux-arm64.tar.gz",
-    "0d464632c2ab595c454de36f42f0d85d7e2f26dbc5254cd863effaabc0fcba8a",
+    "lark-cli-1.0.102-linux-arm64.tar.gz",
+    "09a7b2a0d0bb22ba578203ced14b98eadbbb0a92b7940818f39f585319d64e8b",
   ],
   "linux-riscv64": [
-    "lark-cli-1.0.101-linux-riscv64.tar.gz",
-    "6d7168975dc5dbce6c9c10f9dc4ff104dc9355064243d163d516b80bcb2f6191",
+    "lark-cli-1.0.102-linux-riscv64.tar.gz",
+    "6431b86aacf3e4edea80a76177967a88b58ada2b5899b0825d6384fda4e54b70",
   ],
   "win32-x64": [
-    "lark-cli-1.0.101-windows-amd64.zip",
-    "3263e8368bd24c8ec523cd4757b23cff0c8c78de11d9b77cf7eb41c7d22bffde",
+    "lark-cli-1.0.102-windows-amd64.zip",
+    "d8a1fcc6ab2e6b082c98d63ffaf9fb109575d8bcbf445475af8965de6efe570e",
   ],
   "win32-arm64": [
-    "lark-cli-1.0.101-windows-arm64.zip",
-    "bb8528320d4af5ff1b284ca20f82a7e4c077f99646d0c20f1335fc4e6bdef888",
+    "lark-cli-1.0.102-windows-arm64.zip",
+    "55d55a02e0e4797b4c824a67111a54156b962b02923e48f242d214df20e2c5b7",
   ],
 };
 export const FILE = process.platform === "win32" ? "lark-cli.exe" : "lark-cli";

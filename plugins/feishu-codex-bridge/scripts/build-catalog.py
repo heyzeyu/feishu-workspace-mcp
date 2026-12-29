@@ -7,7 +7,7 @@ tree=json.loads(Path(sys.argv[2]).read_text())
 tmp=tempfile.TemporaryDirectory()
 def run(*args):
     return subprocess.check_output([cli,*args],env={**os.environ,'LARKSUITE_CLI_CONFIG_DIR':tmp.name,'LARKSUITE_CLI_NO_UPDATE_NOTIFIER':'1','LARKSUITE_CLI_NO_SKILLS_NOTIFIER':'1'},text=True,timeout=15)
-assert run('--version').strip()=='lark-cli version 1.0.101'
+assert run('--version').strip()=='lark-cli version 1.0.102'
 domains=re.findall(r'^  (\w+) +',run('--help').split('Lark domains:')[1].split('Agent tooling:')[0],re.M)
 apis={r['name']:r for r in json.loads(run('schema'))}
 events=json.loads(run('event','list','--json'))
@@ -59,7 +59,7 @@ with concurrent.futures.ThreadPoolExecutor(5) as e:
     actual={d+' '+n for d,h in zip(domains,e.map(lambda d:run(d,'--help'),domains)) for n in re.findall(r'^  (\+\S+) +',h,re.M)}
     assert actual==short,(actual-short,short-actual)
     commands=list(e.map(inspect,sorted(items)))
-catalog={'version':'1.0.101','domains':domains,'commands':commands,'events':[{k:v for k,v in r.items() if k in ('key','description','auth_types','required_console_events')} for r in events]}
+catalog={'version':'1.0.102','domains':domains,'commands':commands,'events':[{k:v for k,v in r.items() if k in ('key','description','auth_types','required_console_events')} for r in events]}
 (here/'mcp/catalog.json').write_text(json.dumps(catalog,ensure_ascii=False,separators=(',',':'))+'\n')
 # Mail checks required IDs and the selected identity before printing field help.
 # Resolve it at build time, with an empty configuration and inert placeholders.

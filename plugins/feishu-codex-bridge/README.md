@@ -1,8 +1,12 @@
-# 飞书 Workspace 0.3.0
+# 飞书 Workspace 0.3.1
 
 <img src="./assets/feishu.png" width="72" height="72" alt="飞书" />
 
-这是非官方的 Codex 本地插件，基于[飞书官方 CLI 1.0.101](https://github.com/larksuite/cli/releases/tag/v1.0.101)。25 个上游技能与 CLI 固定在同一版本。
+这是非官方的 Codex 本地插件，基于[飞书官方 CLI 1.0.102](https://github.com/larksuite/cli/releases/tag/v1.0.102)。25 个上游技能与 CLI 固定在同一版本。
+
+## 0.3.1 变更
+
+升级至官方 lark-cli 1.0.102，同步 25 个官方技能与命令目录。聊天消息搜索采用新版统一分页，连接与业务工具沿用已有入口。
 
 ## 0.3.0 变更
 

@@ -8,7 +8,7 @@ import { TOOL_DEFINITIONS, handleMessage } from "../mcp/server.mjs";
 function mock(snapshots) {
   const calls = [];
   const invoke = async (args) => {
-    if (args[0] === "--version") return { stdout: "lark-cli version 1.0.101" };
+    if (args[0] === "--version") return { stdout: "lark-cli version 1.0.102" };
     assert(
       args.includes("status") && !args.includes("login"),
       "No new QR flow should start",

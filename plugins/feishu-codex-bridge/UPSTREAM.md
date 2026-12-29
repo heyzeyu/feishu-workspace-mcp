@@ -1,6 +1,6 @@
 # 上游来源与复现
 
-飞书官方 [larksuite/cli v1.0.101](https://github.com/larksuite/cli/tree/v1.0.101) 的提交为 ed1250820a5838b150a94488a8ecde50a0bdf009。下载包的 SHA-256 来自官方 Release 文件元数据，按平台固定在 mcp/runtime.mjs。CLI 和业务凭据均不随插件分发。
+飞书官方 [larksuite/cli v1.0.102](https://github.com/larksuite/cli/tree/v1.0.102) 的提交为 c1a2a8afdbabd612be2294feb862a0f8277203f4。下载包的 SHA-256 来自官方 Release 文件元数据，按平台固定在 mcp/runtime.mjs。CLI 和业务凭据均不随插件分发。
 
 skills/lark-* 来源为上述标签的 skills 目录。维护者用 `python3 scripts/sync-skills.py 上游源码/skills` 重建。适配包括清理元数据、将依赖改为 Node、添加 CLI 与 MCP 分工说明、调整共享规则和话题消息示例的默认格式。上游 MIT 许可见 THIRD_PARTY_LICENSES/larksuite-cli-MIT.txt。插件自身的 feishu-codex-bridge 路由技能独立维护。
 
