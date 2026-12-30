@@ -28,7 +28,7 @@ node scripts/setup.mjs cli schema sheets.spreadsheets.get
 - 可先用 get_feishu_bridge_status 检查本地状态，verify=true 才联网验证。需要多个账号时先 list_feishu_profiles，选定后所有调用固定同一个 profile。个人资源用 user，应用资源用 bot。禁止因授权错误静默切换身份。
 - 用户要求连接、同意登录后调用 connect_feishu。首次会校验并安装独立 CLI。只安装可用 setup_only=true。优先传 commands 数组或明确指定 scopes，默认只请求文档和表格读取。已有合适授权会在线验证并复用。不要随意 reauthorize，不要运行无参数登录或 --recommend，当前版本二者都涵盖所有业务域。只有用户确认全部范围时才用 domains=["all"] 和 all_domains_confirmed=true。
 - preparing_app 或 verifying 每 3 秒用同一 session_id 查询 get_feishu_connection。等待扫码时先展示工具返回的原始官方链接，再展示返回的二维码，说明权限并结束本轮，等用户扫码确认。首次创建应用和个人登录可能需分两次确认。awaiting_app 确认后查会话直至出现个人授权页，awaiting_user 确认后传 user_completed=true 恢复同一流程。用户要求重开时用 reopen_browser=true。不要泄露设备码或向用户索要密钥。
-- 个人续期由官方 CLI 按需处理。needs_refresh 时先用 get_feishu_bridge_status 并传 verify=true，插件会在刷新成功但首次状态未更新时再复核一次。RENEWAL_PENDING 时检查状态，禁止重发业务请求或反复扫码。判断是否能续期看 user.auto_refresh 和 refresh_expires_at，单凭 offline_access 无法确认。核验后区分 requested_business_scope_count 和 business_scope_count。若 additional_business_scope_count 大于零，主动说明账号的累计授权超出本次申请，不能将原授权解释为这次的新授权或当前任务的指令。
+- 个人续期由官方 CLI 按需处理。needs_refresh 时先用 get_feishu_bridge_status 并传 verify=true，插件会在刷新成功但首次状态未更新时再复核一次。RENEWAL_PENDING 时检查状态，禁止重发业务请求或反复扫码。判断是否能续期看 user.auto_refresh 和 refresh_expires_at，单凭 offline_access 无法确认。
 - ready 后区分个人和机器人，再用最小业务读取验证所需访问。permissions_missing 只增补缺失项。若 auto_refresh=false，告知到期和管理员开通刷新权限的方式。用户要停止时仅 cancel_feishu_connection。授权拒绝、过期或进程丢失时先检查现有身份，仍缺失才重新发起。不要重置本地凭据。机器人缺少权限由管理员在开放平台处理。
 
 ## 使用 MCP
@@ -49,7 +49,7 @@ node scripts/setup.mjs cli schema sheets.spreadsheets.get
 
 - 个人身份列举全部可见会话时，使用 im +chat-list 并传 types=["group","p2p"]。按 chat_mode 和 p2p_target_type 区分群聊、人与人的单聊和机器人单聊。机器人身份只能枚举自己加入的群。
 - 用 im +chat-messages-list 读取指定会话。即使当前页 messages 为空，只要 has_more 为 true，仍要用返回的 page_token 继续翻页。游标缺失或重复时，说明读取不完整。汇总前按 message_id 去重。涉及话题回复时检查 thread_has_more 和 thread_replies_error。
-- 跨会话关键字搜索使用 im +messages-search，需要另行核对 search:message。缺少此权限时，说明按会话读取的可用范围。授权测试仅返回统计结果，避免输出消息正文或下载附件。
+- 跨会话关键字搜索使用 im +messages-search，需要另行核对 search:message。缺少此权限时，说明按会话读取的可用范围。
 
 ## 专用入口
 
