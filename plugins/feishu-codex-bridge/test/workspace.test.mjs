@@ -12,7 +12,7 @@ import {
   officialURL,
   READ_SCOPES,
 } from "../mcp/connection.mjs";
-import { Problem, redact, runProcess } from "../mcp/runtime.mjs";
+import { Problem, redact, runProcess, failure } from "../mcp/runtime.mjs";
 import { terminalPlan, launchTerminal } from "../mcp/terminal.mjs";
 import { localOperation } from "../mcp/local.mjs";
 const write = "write_feishu_command",
@@ -724,4 +724,28 @@ test("cancel, expiry, bot isolation and permission failure", async () => {
   await p.get(u, { user_completed: true });
   await tick();
   assert.equal((await p.get(u)).phase, "permissions_missing");
+});
+
+test("a missing profile directs the caller to aliases without changing identity", async () => {
+  const calls = [];
+  const value = await callTool("get_feishu_bridge_status", {profile:"cli_example", verify:true}, {
+    run: async argv => {
+      calls.push(argv);
+      if (argv[0] === "--version") return {stdout:"lark-cli version 1.0.102"};
+      throw new Problem("NOT_CONFIGURED", "missing");
+    }
+  });
+  const status = JSON.parse(value.content[0].text);
+  assert.equal(status.error.next_tool, "list_feishu_profiles");
+  assert.match(status.next_step, /alias/);
+  assert.equal(calls.length, 2);
+});
+
+test("user scopes, application grants, sharing and uncertain writes have different recovery steps", async () => {
+  const scopes = new Problem("MISSING_SCOPES", "missing");
+  assert.equal(failure(scopes, "bot").category, "app_scopes");
+  assert.equal(failure(scopes, "user").category, "user_scopes");
+  assert.equal(failure(new Problem("CLI_ERROR", "Permission denied")).category, "check_resource_access");
+  await assert.rejects(execute(write, cells, async () => { throw new Problem("TIMEOUT", "timeout"); }),
+    e => failure(e).retry === false && failure(e).command === cells.command && failure(e).identity === "user");
 });

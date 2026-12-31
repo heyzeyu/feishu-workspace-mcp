@@ -1,8 +1,12 @@
-# 飞书 Workspace 0.3.3
+# 飞书 Workspace 0.3.4
 
 <img src="./assets/feishu.png" width="72" height="72" alt="飞书" />
 
 这是非官方的 Codex 本地插件，基于[飞书官方 CLI 1.0.102](https://github.com/larksuite/cli/releases/tag/v1.0.102)。25 个上游技能与 CLI 固定在同一版本。
+
+## 0.3.4 变更
+
+区分配置名、身份授权和文件访问范围。写入结果不明时先按原身份复核。
 
 ## 0.3.3 变更
 

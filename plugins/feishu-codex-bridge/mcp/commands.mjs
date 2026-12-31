@@ -534,7 +534,7 @@ export async function execute(tool, a, invoke) {
       throw new Problem(
         "MUTATION_OUTCOME_UNKNOWN",
         "Do not retry. Read back the target or check the job state first.",
-        { cause: failure(e) },
+        { command: c.name, identity: a.identity, cause: failure(e, a.identity) },
       );
     throw e;
   }

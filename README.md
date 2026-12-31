@@ -4,9 +4,13 @@
 
 在 Codex 中使用飞书文档、电子表格、多维表格、消息、日历、任务和审批。插件基于[飞书官方 CLI 1.0.102](https://github.com/larksuite/cli/releases/tag/v1.0.102)，由第三方维护。
 
-**版本 0.3.3** · 18 个 MCP 工具 · 23 个业务域 · 834 条公开命令
+**版本 0.3.4** · 18 个 MCP 工具 · 23 个业务域 · 834 条公开命令
 
 [命令清单 CSV](CLI-COVERAGE.csv) · [离线检索页面](CLI-COVERAGE.html) · [验证记录](VALIDATION.md) · [插件文档](plugins/feishu-codex-bridge/README.md)
+
+## 0.3.4 变更
+
+区分配置名、身份授权和文件访问范围。写入结果不明时先按原身份复核。
 
 ## 0.3.3 变更
 
@@ -92,7 +96,7 @@ node --test
 node scripts/verify.mjs
 python3 -B -m unittest discover -s test -p '*_test.py'
 cd ../..
-python3 plugins/feishu-codex-bridge/scripts/package-release.py --output ../feishu-workspace-mcp-0.3.3.zip
+python3 plugins/feishu-codex-bridge/scripts/package-release.py --output ../feishu-workspace-mcp-0.3.4.zip
 ```
 
 安装固定版本 CLI 后，可在插件目录运行 `node scripts/verify.mjs --native` 逐条检查官方帮助。查看[分发检查说明](RELEASE-REVIEW.md)和[命令目录生成方法](plugins/feishu-codex-bridge/UPSTREAM.md)。

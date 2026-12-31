@@ -106,12 +106,33 @@ export function parse(x) {
     return x;
   }
 }
-export function failure(e) {
+function recovery(e, identity) {
+  if (e.code === "NOT_CONFIGURED")
+    return { category: "profile", next_tool: "list_feishu_profiles", retry: false,
+      next_step: "Check the configured profile alias. An app ID may differ from the profile name. Keep the original account." };
+  if (e.code === "MUTATION_OUTCOME_UNKNOWN")
+    return { category: "unknown_write", retry: false,
+      next_step: "Keep the original profile and identity. Check the target, message history or job receipt before taking further action." };
+  if (e.code === "MISSING_SCOPES") {
+    if (identity === "user") return { category: "user_scopes", retry: false,
+      next_step: "Check this profile's granted user scopes and app grants. Request only the missing user scopes after verifying app grants." };
+    if (identity === "bot") return { category: "app_scopes", retry: false,
+      next_step: "Check the published app's bot scopes and tenant approval. Personal login cannot grant bot scopes." };
+    return { category: "scopes", retry: false, next_step: "Check which identity ran the command and compare missing scopes with app grants." };
+  }
+  if (e.code === "CLI_ERROR" && (["permission_denied", "forbidden", "no_permission", "resource_forbidden"].includes(e.info?.subtype) ||
+      e.info?.api_code === 403 || /no permission|permission denied|forbidden|无权访问|权限不足/i.test(e.message)))
+    return { category: "check_resource_access", retry: false,
+      next_step: "Check the same identity's file or space sharing and role, then verify app access. A missing scope is not established." };
+  return {};
+}
+export function failure(e, identity) {
   if (e instanceof Problem)
     return redact({
       code: e.code,
       message: e.message,
       ...e.info,
+      ...recovery(e, e.info?.identity ?? identity),
       ...(e.code === "CLI_MISSING" ? { next_tool: "connect_feishu" } : {}),
     });
   return {

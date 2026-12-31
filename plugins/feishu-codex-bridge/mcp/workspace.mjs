@@ -416,7 +416,7 @@ export async function bridgeStatus(a, invoke) {
   const r = {
     bridge: {
       name: "feishu-codex-bridge",
-      version: "0.3.3",
+      version: "0.3.4",
       mode: "workspace",
       commands: catalog.commands.length,
     },
@@ -449,6 +449,10 @@ export async function bridgeStatus(a, invoke) {
     if (s.user.available) return r;
   } catch (e) {
     r.error = failure(e);
+    if (r.error.next_step) {
+      r.next_step = r.error.next_step;
+      return r;
+    }
   }
   r.next_step =
     "Use connect_feishu with the required scopes or commands. Do not assume bot access grants personal access.";
