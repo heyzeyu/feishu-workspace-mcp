@@ -1,6 +1,6 @@
 ---
 name: lark-event
-description: "飞书/Lark 实时事件监听与消费：通过 `lark-cli event consume <EventKey>` 以 NDJSON 流式订阅 IM 消息、审批、任务、视频会议、妙记、画板与云文档评论事件，支持 `--max-events` 与 `--timeout` 有界监听。"
+description: "Lark/Feishu real-time event listening / subscribing / consuming: stream events as NDJSON via `lark-cli event consume 〈EventKey〉` (covers IM messages/reactions/chat changes, Approval status changes, Task updates, VC meeting started/joined/ended, Minutes generated, Whiteboard updated, Drive doc comment notices, etc.). Use for Lark bots, real-time message processing, long-running subscribers, streaming webhook/push handlers. Supports `--max-events` / `--timeout` bounded runs and a stderr ready-marker contract — designed for AI agents running as subprocesses."
 metadata:
   requires:
     bins: ["node"]

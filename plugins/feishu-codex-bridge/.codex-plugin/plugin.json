@@ -1,6 +1,6 @@
 {
   "name": "feishu-codex-bridge",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "description": "用官方 lark-cli 和飞书技能查询，登录、文件与写入由 MCP 处理。",
   "author": {
     "name": "Feishu Workspace MCP Contributors"

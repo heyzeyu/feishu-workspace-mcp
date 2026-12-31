@@ -38,4 +38,4 @@ lark-cli apps +update --app-id app_xxx --icon-url https://example.com/icon.png
 
 ## Agent 规则
 
-更新前确认要变更的字段；用户没有提到的字段不要补默认值。
+更新前复述要变更的字段；用户没有提到的字段不要补默认值。执行后只转述新的名称/描述/图标和 app_id，不需要展开原始响应。

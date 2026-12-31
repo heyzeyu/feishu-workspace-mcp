@@ -416,7 +416,7 @@ export async function bridgeStatus(a, invoke) {
   const r = {
     bridge: {
       name: "feishu-codex-bridge",
-      version: "0.3.2",
+      version: "0.3.3",
       mode: "workspace",
       commands: catalog.commands.length,
     },

@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 import path from "node:path";
 
 const SERVER_NAME = "feishu-codex-bridge";
-const SERVER_VERSION = "0.3.2";
+const SERVER_VERSION = "0.3.3";
 const DEFAULT_PROTOCOL_VERSION = "2025-11-25";
 const SUPPORTED_PROTOCOL_VERSIONS = new Set([
   "2025-11-25",
